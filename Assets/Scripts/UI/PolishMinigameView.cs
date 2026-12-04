@@ -26,6 +26,8 @@ namespace BlackSmith.UI
         [SerializeField] private Sprite[] flawSprites;
         [Tooltip("누르고 있는 동안 포인터를 따라다니는 숫돌. 비활성 상태로 두고, playArea의 자식이며 앵커는 가운데로 한다. 접촉면이 포인터에 오도록 피벗을 아래 중앙에 둔다.")]
         [SerializeField] private RectTransform whetstone;
+        [Tooltip("숫돌 그림을 포인터에서 이만큼(px) 옮겨 그린다. 손가락에 가리지 않게 하는 용도이며 판정 위치는 바뀌지 않는다.")]
+        [SerializeField] private Vector2 whetstoneOffset;
 
         [Header("색")]
         [SerializeField] private Color flawColor = new Color(0.55f, 0.25f, 0.1f, 1f);
@@ -43,6 +45,8 @@ namespace BlackSmith.UI
 
         private readonly List<Image> flawViews = new List<Image>();
         private PolishMinigame game;
+        // 먼저 댄 손가락(포인터)만 처리한다. 누르고 있지 않으면 null.
+        private int? activePointer;
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
 
@@ -67,6 +71,7 @@ namespace BlackSmith.UI
             Unsubscribe();
             ClearFlaws();
             HideWhetstone();
+            activePointer = null;
             if (clearEffects != null) clearEffects.Clear();
             game = polish;
             if (game != null) game.FlawClearedAt += OnFlawCleared;
@@ -80,6 +85,7 @@ namespace BlackSmith.UI
             Unsubscribe();
             if (game != null) game.PointerUp();
             game = null;
+            activePointer = null;
             ClearFlaws();
             HideWhetstone();
             if (clearEffects != null) clearEffects.Clear();
@@ -153,21 +159,23 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
+            if (game == null || eventData.button != PointerEventData.InputButton.Left || activePointer.HasValue) return;
+            activePointer = eventData.pointerId;
             if (TryToGamePosition(eventData, out Vector2 position)) game.PointerDown(position);
             MoveWhetstone(eventData);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
+            if (game == null || activePointer != eventData.pointerId) return;
             if (TryToGamePosition(eventData, out Vector2 position)) game.PointerMove(position);
             MoveWhetstone(eventData);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
+            if (game == null || activePointer != eventData.pointerId) return;
+            activePointer = null;
             game.PointerUp();
             HideWhetstone();
         }
@@ -182,7 +190,7 @@ namespace BlackSmith.UI
                 return;
             }
 
-            whetstone.anchoredPosition = local - playArea.rect.center;
+            whetstone.anchoredPosition = local - playArea.rect.center + whetstoneOffset;
             if (!whetstone.gameObject.activeSelf)
             {
                 whetstone.gameObject.SetActive(true);
