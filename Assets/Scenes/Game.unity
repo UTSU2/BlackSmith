@@ -4883,8 +4883,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1400, y: 436.92596}
+  m_AnchoredPosition: {x: 0, y: -120}
+  m_SizeDelta: {x: 1680.0001, y: 524.31116}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &197947513
 MonoBehaviour:
@@ -7438,7 +7438,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 264.16284, y: 83.15506}
-  m_SizeDelta: {x: 440, y: 440}
+  m_SizeDelta: {x: 528, y: 528}
   m_Pivot: {x: 0.15, y: 0.04}
 --- !u!114 &312154373
 MonoBehaviour:
@@ -16667,7 +16667,7 @@ MonoBehaviour:
   hammer: {fileID: 312154372}
   ingot: {fileID: 197947512}
   hammerRaisedAngle: 35
-  hammerRaisedOffset: {x: 50, y: 80}
+  hammerRaisedOffset: {x: 60.000004, y: 96}
   hammerSwingTime: 0.05
   hammerHoldTime: 0.06
   hammerFadeTime: 0.09
@@ -16694,7 +16694,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1600, y: 900}
+  m_SizeDelta: {x: 1080, y: 1920}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &662190370
 MonoBehaviour:
@@ -16709,7 +16709,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.08, g: 0.05, b: 0.04, a: 0.55}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -20106,10 +20106,10 @@ MonoBehaviour:
     margin: 2
     spawnArea:
       serializedVersion: 2
-      x: 3.650047
-      y: 3.666448
-      width: 8.568696
-      height: 1.6802249
+      x: 0.9
+      y: 6.16
+      width: 7.2
+      height: 1.68
     endDelay: 0.5
     countMultiplierAtMax: 3
   heatTreatSettings:
@@ -26335,7 +26335,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 50}
+  m_AnchoredPosition: {x: 0, y: -200}
   m_SizeDelta: {x: 600, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1034170192
@@ -28572,7 +28572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.65}
+  m_Color: {r: 0.03, g: 0.02, b: 0.015, a: 0.84}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
