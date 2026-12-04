@@ -39,7 +39,7 @@ namespace BlackSmith.Crafting
     public class PolishMinigame : ICraftStageGame
     {
         /// <summary>미니게임 공간 크기. 흠집의 위치와 반지름은 이 공간의 단위다. 왼쪽 아래가 (0,0).</summary>
-        public static readonly Vector2 AreaSize = new Vector2(16f, 9f);
+        public static readonly Vector2 AreaSize = new Vector2(9f, 16f);
 
         public class Flaw
         {

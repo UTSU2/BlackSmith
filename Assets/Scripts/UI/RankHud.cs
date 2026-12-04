@@ -9,7 +9,7 @@ namespace BlackSmith.UI
     /// <summary>
     /// 대장장이 등급과 다음 등급까지의 진행도를 보여 주는 HUD 글자. 튜토리얼 중에는 숨긴다(견습은 튜토리얼 클리어가 조건).
     /// 필요 개수가 미정(-1)이면 '-'로 보인다.
-    /// 글자 크기는 그대로 두고 명패(이 오브젝트의 크기)를 글자 길이에 맞춰 늘린다. 튜토리얼 중에는 명패도 함께 숨긴다.
+    /// 글자 크기는 그대로 두고 명패(이 오브젝트의 크기)를 글자 길이에 맞춰 늘린다(최대 폭까지). 튜토리얼 중에는 명패도 함께 숨긴다.
     /// </summary>
     public class RankHud : MonoBehaviour
     {
@@ -21,6 +21,9 @@ namespace BlackSmith.UI
         [SerializeField] private Vector2 minSize = new Vector2(380f, 120f);
         [Tooltip("글자 둘레 여백의 합(가로, 세로). 글자 칸의 안쪽 여백(RankHud/Label 오프셋)과 맞춘다.")]
         [SerializeField] private Vector2 padding = new Vector2(70f, 30f);
+
+        [Tooltip("명패의 최대 폭. 글자가 더 길면 줄을 바꾼다. 0이면 제한 없음.")]
+        [SerializeField] private float maxWidth;
 
         private BlacksmithRankSettings settings;
         private bool lastTutorialPending;
@@ -81,15 +84,21 @@ namespace BlackSmith.UI
             FitToText();
         }
 
-        /// <summary>현재 글자 길이에 맞게 명패 크기를 정한다(최소 크기 이상). 글자는 한 줄이 길어도 줄바꿈하지 않는다.</summary>
+        /// <summary>현재 글자 길이에 맞게 명패 크기를 정한다(최소 크기 이상). 최대 폭(maxWidth)을 넘으면 줄을 바꾸고 높이를 늘린다.</summary>
         public void FitToText()
         {
             if (label == null) return;
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             RectTransform rect = (RectTransform)transform;
             float width = Mathf.Max(minSize.x, label.preferredWidth + padding.x);
-            float height = Mathf.Max(minSize.y, label.preferredHeight + padding.y);
+            if (maxWidth > 0f && width > maxWidth)
+            {
+                width = maxWidth;
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            }
+            // 줄바꿈한 높이는 폭이 정해진 뒤에 계산된다.
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            float height = Mathf.Max(minSize.y, label.preferredHeight + padding.y);
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
         }
 

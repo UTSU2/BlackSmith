@@ -54,7 +54,7 @@ namespace BlackSmith.Crafting
     public class ForgeMinigame : ICraftStageGame
     {
         /// <summary>미니게임 공간 크기. 원의 위치와 반지름은 이 공간의 단위다. 왼쪽 아래가 (0,0).</summary>
-        public static readonly Vector2 AreaSize = new Vector2(16f, 9f);
+        public static readonly Vector2 AreaSize = new Vector2(9f, 16f);
 
         /// <summary>Good 판정이 주는 점수(Perfect는 1, Miss는 0).</summary>
         public const float GoodScore = 0.5f;
