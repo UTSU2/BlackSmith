@@ -33,6 +33,8 @@ namespace BlackSmith.UI
 
         private HeatMinigame game;
         private Image indicatorImage;
+        // 먼저 댄 손가락(포인터)만 처리한다. 누르고 있지 않으면 null.
+        private int? activePointer;
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
 
@@ -45,6 +47,7 @@ namespace BlackSmith.UI
         public void Show(HeatMinigame heat)
         {
             game = heat;
+            activePointer = null;
             Root.SetActive(true);
             if (indicator != null && indicatorImage == null) indicatorImage = indicator.GetComponent<Image>();
             ApplyZone();
@@ -55,6 +58,7 @@ namespace BlackSmith.UI
         {
             if (game != null) game.SetHolding(false);
             game = null;
+            activePointer = null;
             Root.SetActive(false);
         }
 
@@ -101,13 +105,15 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
+            if (game == null || eventData.button != PointerEventData.InputButton.Left || activePointer.HasValue) return;
+            activePointer = eventData.pointerId;
             game.SetHolding(true);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
+            if (game == null || activePointer != eventData.pointerId) return;
+            activePointer = null;
             game.SetHolding(false);
         }
     }
