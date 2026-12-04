@@ -6722,7 +6722,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 1a486012d26ebcf428a5e49c55238829, type: 3}
-    m_FontSize: 32
+    m_FontSize: 38
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -28072,7 +28072,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1020, y: 380}
+  m_SizeDelta: {x: 1020, y: 460}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1096516406
 MonoBehaviour:
@@ -37226,7 +37226,7 @@ RectTransform:
   m_GameObject: {fileID: 1247135786}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.15, y: 1.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1297499800}
@@ -49485,7 +49485,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -140}
-  m_SizeDelta: {x: -170, y: 110}
+  m_SizeDelta: {x: -170, y: 170}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1501633081
 MonoBehaviour:
@@ -49509,7 +49509,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 1a486012d26ebcf428a5e49c55238829, type: 3}
-    m_FontSize: 32
+    m_FontSize: 38
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
