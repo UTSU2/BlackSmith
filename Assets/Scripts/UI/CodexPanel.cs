@@ -11,7 +11,7 @@ using BlackSmith.Proficiency;
 namespace BlackSmith.UI
 {
     /// <summary>
-    /// 레시피 도감 패널. 7×7 격자(도감 번호 순)와 오른쪽 상세, 해금 진행도를 보여 준다. (docs/V2.md §3)
+    /// 레시피 도감 패널. 위에 해금 진행도와 상세, 아래에 끌어서 스크롤하는 격자(도감 번호 순)를 보여 준다. (docs/V2.md §3)
     /// 모르는 칸은 번호와 "???"만 보이고, 해금한 칸은 완성품·등급·재료 구성·숙련도를 보여 준다.
     /// 열 때마다 GameSession.Current 기준으로 다시 그린다. 배치·디자인은 임시값이다.
     /// </summary>
@@ -19,6 +19,8 @@ namespace BlackSmith.UI
     {
         [Tooltip("격자 칸. 도감 번호 순서대로 채운다. 레시피보다 많으면 남는 칸은 숨긴다.")]
         [SerializeField] private CodexSlotView[] slots;
+        [Tooltip("격자 스크롤. 열 때 맨 위로 되돌린다.")]
+        [SerializeField] private ScrollRect gridScroll;
 
         [Header("진행도")]
         [SerializeField] private Text progressLabel;
@@ -127,6 +129,13 @@ namespace BlackSmith.UI
             CodexSlotView initial = firstUnlocked;
             if (initial == null && slotCount > 0 && recipes.Count > 0) initial = slots[0];
             Select(initial);
+
+            // 지난번에 스크롤한 위치나 남은 관성 없이 항상 맨 위에서 시작한다.
+            if (gridScroll != null)
+            {
+                gridScroll.StopMovement();
+                gridScroll.verticalNormalizedPosition = 1f;
+            }
         }
 
         private void Select(CodexSlotView slot)

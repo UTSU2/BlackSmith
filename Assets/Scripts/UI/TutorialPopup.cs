@@ -50,16 +50,26 @@ namespace BlackSmith.UI
             if (backdrop != null) backdrop.SetActive(needsConfirm);
         }
 
-        // 가운데 가로 정렬은 유지하고 상단/하단 가장자리에 붙인다. 크기는 씬 값을 그대로 쓴다.
+        // 가운데 가로 정렬은 유지하고 상단/하단 가장자리 또는 화면 가운데에 둔다. 크기는 씬 값을 그대로 쓴다.
         private void Place(TutorialPopupPosition position)
         {
             if (box == null) return;
-            bool top = position == TutorialPopupPosition.Top;
-            float y = top ? 1f : 0f;
+            float y = 0f;
+            float offset = edgeMargin;
+            if (position == TutorialPopupPosition.Top)
+            {
+                y = 1f;
+                offset = -edgeMargin;
+            }
+            else if (position == TutorialPopupPosition.Middle)
+            {
+                y = 0.5f;
+                offset = 0f;
+            }
             box.anchorMin = new Vector2(0.5f, y);
             box.anchorMax = new Vector2(0.5f, y);
             box.pivot = new Vector2(0.5f, y);
-            box.anchoredPosition = new Vector2(0f, top ? -edgeMargin : edgeMargin);
+            box.anchoredPosition = new Vector2(0f, offset);
         }
 
         public void Hide()

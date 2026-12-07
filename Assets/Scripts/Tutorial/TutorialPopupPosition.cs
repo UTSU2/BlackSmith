@@ -5,5 +5,6 @@ namespace BlackSmith.Tutorial
     {
         Top = 0,
         Bottom = 1,
+        Middle = 2,
     }
 }
