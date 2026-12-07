@@ -23357,7 +23357,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: bc33cfa6e5626904f8b469e5c979aaeb, type: 3}
-    m_FontSize: 150
+    m_FontSize: 130
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -23368,7 +23368,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: BlackSmith
+  m_Text: Little Forge
 --- !u!114 &1754111675
 MonoBehaviour:
   m_ObjectHideFlags: 0
