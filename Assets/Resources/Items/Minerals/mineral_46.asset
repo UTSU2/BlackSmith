@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.MineralItemData
   id: mineral_46
   displayName: "\uD130\uD0A4\uC11D"
-  icon: {fileID: -4902245710394564183, guid: 4b4949128f1658c48989661b8f1e8a17, type: 3}
+  icon: {fileID: 21300000, guid: f82c42b130596f64489f6a512d71aab8, type: 3}
   description: "\uC784\uC2DC \uAD11\uBB3C (\uD76C\uADC0)."
   maxStack: 99
   defaultGrade: 2
