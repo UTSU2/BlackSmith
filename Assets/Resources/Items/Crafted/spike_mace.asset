@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: spike_mace
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: spike_mace
-  displayName: "\uac00\uc2dc \ucca0\ud1f4"
-  icon: {fileID: 21300000, guid: 3cb702f55f1d457eb630181efac0a944, type: 3}
-  description: "\uccad\ub85d \uac00\uc2dc\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uAC00\uC2DC \uCCA0\uD1F4"
+  icon: {fileID: 21300000, guid: f28c3ab559999004991245ab6266fc83, type: 3}
+  description: "\uCCAD\uB85D \uAC00\uC2DC\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

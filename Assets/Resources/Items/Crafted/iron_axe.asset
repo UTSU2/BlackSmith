@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: iron_axe
   displayName: "\uCCA0 \uB3C4\uB07C"
-  icon: {fileID: 21300000, guid: 8736ace95624a6743bc076f1003a168c, type: 3}
+  icon: {fileID: 21300000, guid: b9bf5ca422b6e154ea8fbdea200d32f3, type: 3}
   description: "\uD2BC\uD2BC\uD55C \uCCA0\uC81C \uB3C4\uB07C."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

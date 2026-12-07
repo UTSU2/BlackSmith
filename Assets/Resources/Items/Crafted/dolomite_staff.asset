@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: dolomite_staff
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: dolomite_staff
-  displayName: "\ubc31\uc6b4 \uc9c0\ud321\uc774"
-  icon: {fileID: 21300000, guid: 67c3974a363d42e9b6f0d42d09853ef4, type: 3}
-  description: "\ubc31\uc6b4\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uBC31\uC6B4 \uC9C0\uD321\uC774"
+  icon: {fileID: 21300000, guid: ad696b7e36cadbd4da5b60cd3be0d793, type: 3}
+  description: "\uBC31\uC6B4\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: reddish_brown_hatchet
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: reddish_brown_hatchet
-  displayName: "\uc801\uac08 \uc190\ub3c4\ub07c"
-  icon: {fileID: 21300000, guid: 9b6da7c324fd7b742b36b28d82ff3de2, type: 3}
-  description: "\uc801\uac08 \uad11\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uC801\uAC08 \uC190\uB3C4\uB07C"
+  icon: {fileID: 21300000, guid: 8b25ca49f5945e84cb4d60c2b9fec2cd, type: 3}
+  description: "\uC801\uAC08 \uAD11\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

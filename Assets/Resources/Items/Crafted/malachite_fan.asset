@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: malachite_fan
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: malachite_fan
-  displayName: "\uacf5\uc791 \ucca0\uc120"
-  icon: {fileID: 21300000, guid: 94c344870f9745099b144782e423cd5b, type: 3}
-  description: "\uacf5\uc791\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uACF5\uC791 \uCCA0\uC120"
+  icon: {fileID: 21300000, guid: 42233dce489f0ff449b787eb918bcbe7, type: 3}
+  description: "\uACF5\uC791\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

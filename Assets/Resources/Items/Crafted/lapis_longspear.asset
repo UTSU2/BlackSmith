@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: lapis_longspear
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: lapis_longspear
-  displayName: "\uccad\uae08 \uc7a5\ucc3d"
-  icon: {fileID: 21300000, guid: e57d24158a4348e2b5b50172dff16507, type: 3}
-  description: "\uccad\uae08 \uacb0\uc815(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uCCAD\uAE08 \uC7A5\uCC3D"
+  icon: {fileID: 21300000, guid: c91ac82b0fc00584e8522f961947d9fb, type: 3}
+  description: "\uCCAD\uAE08 \uACB0\uC815(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 3
   sellPrice: 0
+  fixedSellPrice: 0
