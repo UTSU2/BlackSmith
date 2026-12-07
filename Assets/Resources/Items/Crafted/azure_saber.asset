@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: azure_saber
   displayName: "\uCCAD\uC625 \uC0AC\uBE0C\uB974"
-  icon: {fileID: 21300000, guid: 39035301686beb340942d88ac7f88b0e, type: 3}
+  icon: {fileID: 21300000, guid: f61f5abc3ea682845a022e9b59b23be6, type: 3}
   description: "\uCCAD\uC625\uC758 \uD478\uB978\uBE5B\uC774 \uAC10\uB3C4\uB294 \uC0AC\uBE0C\uB974."
   maxStack: 1
   defaultGrade: 2
   sellPrice: 0
+  fixedSellPrice: 0

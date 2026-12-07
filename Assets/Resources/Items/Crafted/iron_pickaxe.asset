@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: iron_pickaxe
   displayName: "\uCCA0 \uACE1\uAD2D\uC774"
-  icon: {fileID: 21300000, guid: 0239d0fb5832abf468148d87e2277c3a, type: 3}
+  icon: {fileID: 21300000, guid: 42108b78887e31349974b48ef122ba62, type: 3}
   description: "\uAD11\uC11D\uC744 \uCE90\uB294 \uB370 \uC4F0\uB294 \uCCA0\uC81C
     \uACE1\uAD2D\uC774."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

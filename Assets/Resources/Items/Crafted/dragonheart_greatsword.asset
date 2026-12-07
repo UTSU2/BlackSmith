@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: dragonheart_greatsword
   displayName: "\uC6A9\uC2EC \uB8E8\uBE44 \uB300\uAC80"
-  icon: {fileID: 21300000, guid: eef159f119fa9fe44a3070ca59e1ab23, type: 3}
+  icon: {fileID: 21300000, guid: 2d93b4b30f77a8c47b8a9b25b16e3c49, type: 3}
   description: "\uC6A9\uC2EC \uB8E8\uBE44\uAC00 \uBC15\uD78C \uB300\uAC80."
   maxStack: 1
   defaultGrade: 4
   sellPrice: 0
+  fixedSellPrice: 0

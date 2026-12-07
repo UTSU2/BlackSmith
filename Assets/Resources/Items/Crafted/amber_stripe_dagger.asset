@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: amber_stripe_dagger
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: amber_stripe_dagger
-  displayName: "\ud638\ubc15\uacb0 \ub2e8\uac80"
-  icon: {fileID: 21300000, guid: 992377de628c87a4fabed374bc080b4a, type: 3}
-  description: "\ud638\ubc15 \uc904\ubb34\ub2ac\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uD638\uBC15\uACB0 \uB2E8\uAC80"
+  icon: {fileID: 21300000, guid: 06e24c6a095731e4bb5a9ac6e32903e8, type: 3}
+  description: "\uD638\uBC15 \uC904\uBB34\uB2AC\uC11D(\uC73C)\uB85C \uB9CC\uB4E0
+    \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0
