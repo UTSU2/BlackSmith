@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using BlackSmith.Crafting;
 using BlackSmith.Data;
 using BlackSmith.Items;
 using BlackSmith.Rank;
@@ -7,9 +8,9 @@ using BlackSmith.Rank;
 namespace BlackSmith.UI
 {
     /// <summary>
-    /// 대장장이 등급과 다음 등급까지의 진행도를 보여 주는 HUD 글자. 튜토리얼 중에는 숨긴다(견습은 튜토리얼 클리어가 조건).
+    /// 대장장이 등급 HUD. 평소에는 작은 명패에 등급만 보여 주고, 누르면 아래의 넓은 명패에 다음 등급까지의 진행도나 승급 퀘스트를 펼친다.
+    /// 펼친 명패는 명패를 다시 누르거나 HUD 버튼을 누르거나 제작이 시작되면 닫힌다. 튜토리얼 중에는 둘 다 숨긴다(견습은 튜토리얼 클리어가 조건).
     /// 필요 개수가 미정(-1)이면 '-'로 보인다.
-    /// 글자 크기는 그대로 두고 명패(이 오브젝트의 크기)를 글자 길이에 맞춰 늘린다(최대 폭까지). 튜토리얼 중에는 명패도 함께 숨긴다.
     /// </summary>
     public class RankHud : MonoBehaviour
     {
@@ -17,20 +18,68 @@ namespace BlackSmith.UI
         [SerializeField] private RankController controller;
         [Tooltip("글자 뒤의 명패 오브젝트. 글자를 숨길 때 함께 숨긴다. 비워 두면 숨기지 않는다.")]
         [SerializeField] private GameObject plaque;
-        [Tooltip("명패의 최소 크기.")]
-        [SerializeField] private Vector2 minSize = new Vector2(380f, 120f);
-        [Tooltip("글자 둘레 여백의 합(가로, 세로). 글자 칸의 안쪽 여백(RankHud/Label 오프셋)과 맞춘다.")]
-        [SerializeField] private Vector2 padding = new Vector2(70f, 30f);
-
-        [Tooltip("명패의 최대 폭. 글자가 더 길면 줄을 바꾼다. 0이면 제한 없음.")]
-        [SerializeField] private float maxWidth;
+        [Tooltip("작은 명패의 버튼. 누르면 상세를 펼치거나 닫는다.")]
+        [SerializeField] private Button toggleButton;
+        [Tooltip("펼쳐지는 넓은 명패. 씬에서는 꺼 둔다.")]
+        [SerializeField] private GameObject detailRoot;
+        [SerializeField] private Text detailLabel;
+        [Tooltip("펼친 명패의 버튼. 누르면 닫는다.")]
+        [SerializeField] private Button detailButton;
+        [Tooltip("누르면 상세를 닫는 버튼들(HUD의 도감·저장·상점·설정).")]
+        [SerializeField] private Button[] closeButtons;
+        [Tooltip("제작이 시작되면 상세를 닫는다.")]
+        [SerializeField] private CraftingController crafting;
 
         private BlacksmithRankSettings settings;
         private bool lastTutorialPending;
+        private string rankName = string.Empty;
+
+        public bool IsExpanded => detailRoot != null && detailRoot.activeSelf;
 
         private void Awake()
         {
             UIFonts.Apply(label);
+            UIFonts.Apply(detailLabel);
+            if (toggleButton != null) toggleButton.onClick.AddListener(Toggle);
+            if (detailButton != null) detailButton.onClick.AddListener(Collapse);
+            if (closeButtons != null)
+            {
+                foreach (Button button in closeButtons)
+                {
+                    if (button != null) button.onClick.AddListener(Collapse);
+                }
+            }
+            if (crafting != null) crafting.CraftStarted += Collapse;
+            Collapse();
+        }
+
+        private void OnDestroy()
+        {
+            if (toggleButton != null) toggleButton.onClick.RemoveListener(Toggle);
+            if (detailButton != null) detailButton.onClick.RemoveListener(Collapse);
+            if (closeButtons != null)
+            {
+                foreach (Button button in closeButtons)
+                {
+                    if (button != null) button.onClick.RemoveListener(Collapse);
+                }
+            }
+            if (crafting != null) crafting.CraftStarted -= Collapse;
+        }
+
+        public void Toggle() => SetExpanded(!IsExpanded);
+
+        public void Collapse() => SetExpanded(false);
+
+        private void SetExpanded(bool expanded)
+        {
+            if (detailRoot != null) detailRoot.SetActive(expanded && !lastTutorialPending);
+            ShowRank();
+        }
+
+        private void ShowRank()
+        {
+            if (label != null) label.text = $"대장장이 등급\n<size=48>{rankName} {(IsExpanded ? "▲" : "▼")}</size>";
         }
 
         private void OnEnable()
@@ -66,9 +115,13 @@ namespace BlackSmith.UI
             bool visible = player != null && !lastTutorialPending;
             label.enabled = visible;
             if (plaque != null) plaque.SetActive(visible);
-            if (!visible) return;
+            if (!visible)
+            {
+                Collapse();
+                return;
+            }
 
-            string rankName = settings != null ? settings.GetName(player.Rank) : player.Rank.ToString();
+            rankName = settings != null ? settings.GetName(player.Rank) : player.Rank.ToString();
             string line2 = "최고 등급";
             if (controller != null)
             {
@@ -80,30 +133,13 @@ namespace BlackSmith.UI
                 controller.TryGetActiveQuest(out quest);
                 line2 = DescribeQuest(controller.GetQuestState(), quest, progressLine);
             }
-            label.text = $"대장장이 등급: {rankName}\n{line2}";
-            FitToText();
-        }
-
-        /// <summary>현재 글자 길이에 맞게 명패 크기를 정한다(최소 크기 이상). 최대 폭(maxWidth)을 넘으면 줄을 바꾸고 높이를 늘린다.</summary>
-        public void FitToText()
-        {
-            if (label == null) return;
-            label.horizontalOverflow = HorizontalWrapMode.Overflow;
-            RectTransform rect = (RectTransform)transform;
-            float width = Mathf.Max(minSize.x, label.preferredWidth + padding.x);
-            if (maxWidth > 0f && width > maxWidth)
-            {
-                width = maxWidth;
-                label.horizontalOverflow = HorizontalWrapMode.Wrap;
-            }
-            // 줄바꿈한 높이는 폭이 정해진 뒤에 계산된다.
-            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
-            float height = Mathf.Max(minSize.y, label.preferredHeight + padding.y);
-            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            // 퀘스트 설명은 넓은 명패에서 제목과 내용을 두 줄로 나눠 보여 준다.
+            if (detailLabel != null) detailLabel.text = line2.Replace("승급 퀘스트: ", "승급 퀘스트\n");
+            ShowRank();
         }
 
         /// <summary>
-        /// HUD 둘째 줄. 조건 미달이면 진행도, 퀘스트 진행 중이면 퀘스트 설명, 조건은 채웠는데 퀘스트가 비어 있으면 준비 중, 최고 등급이면 최고 등급.
+        /// 펼친 명패의 문구. 조건 미달이면 진행도, 퀘스트 진행 중이면 퀘스트 설명, 조건은 채웠는데 퀘스트가 비어 있으면 준비 중, 최고 등급이면 최고 등급.
         /// 설명이 비어 있으면 레시피 id와 품질로 임시 표기한다. 문구는 임시이며 미정이다.
         /// </summary>
         public static string DescribeQuest(RankQuestState state, RankQuestSettings.QuestEntry quest, string progressLine)
