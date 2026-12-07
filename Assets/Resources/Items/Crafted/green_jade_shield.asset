@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: green_jade_shield
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: green_jade_shield
-  displayName: "\ub179\uc625 \ubc29\ud328"
-  icon: {fileID: 21300000, guid: 024ad5a833dc402a885eba853ad4ab36, type: 3}
-  description: "\ub179\uc625 \ub354\ubbf8(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uB179\uC625 \uBC29\uD328"
+  icon: {fileID: 21300000, guid: 6c20ebaed522be9469457648a6f0ffb6, type: 3}
+  description: "\uB179\uC625 \uB354\uBBF8(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

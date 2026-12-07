@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: purple_red_sling
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: purple_red_sling
-  displayName: "\uc790\uc801 \ud22c\uc11d\uad6c"
-  icon: {fileID: 21300000, guid: 8a775674847c4685a595c2ac9fccbce2, type: 3}
-  description: "\uc790\uc801 \uc790\uac08(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uC790\uC801 \uD22C\uC11D\uAD6C"
+  icon: {fileID: 21300000, guid: 021367943a1f12a4c80a97a2af00ddd4, type: 3}
+  description: "\uC790\uC801 \uC790\uAC08(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

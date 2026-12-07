@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: amber_bow
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: amber_bow
-  displayName: "\ud638\ubc15 \ud65c"
-  icon: {fileID: 21300000, guid: c04ba2c4b6cc419497253df4aa760cb3, type: 3}
-  description: "\ud638\ubc15(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uD638\uBC15 \uD65C"
+  icon: {fileID: 21300000, guid: 1a1fe4be499ca4948abc9d2e9ede131c, type: 3}
+  description: "\uD638\uBC15(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

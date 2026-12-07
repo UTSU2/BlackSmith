@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: thorn_green_trident
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: thorn_green_trident
-  displayName: "\ub179\uac00\uc2dc \uc0bc\uc9c0\ucc3d"
-  icon: {fileID: 21300000, guid: 469385a3b55638a44b2ae6ef7db5bf71, type: 3}
-  description: "\uac00\uc2dc \ub179\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uB179\uAC00\uC2DC \uC0BC\uC9C0\uCC3D"
+  icon: {fileID: 21300000, guid: 8f4dd5b1fe2de0041ade1b4d90d58f2a, type: 3}
+  description: "\uAC00\uC2DC \uB179\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0
