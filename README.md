@@ -156,11 +156,10 @@ MVP 완료 기준(광물·제작품 임시 완성, 적중 사운드, BGM, 아주
 | `Assets/Fantasy Wooden GUI  Free` | 나무 느낌의 UI 버튼과 패널 (타이틀·Game UI의 버튼과 패널에 사용) |
 | `Assets/Audio` | 효과음 9종(`Sfx/`), BGM 2곡(`Bgm/`), 효과음 클립 모음 `SfxClips.asset` |
 | `Assets/Fonts` | UI 글꼴 Maplestory(Bold/Light, 글자 크기 48 이상은 Bold)와 타이틀 제목 글자에 쓰는 폰트 `I AM A PLAYER.ttf` (아래 폰트 출처 참고) |
-| `Assets/48 Free Minerals Pixel Art Icons Pack` | 광물 픽셀 아이콘 |
 | `Assets/Medieval_Weapons` | 중세 무기 이미지와 데모 씬 |
 | `Assets/Backgrounds` | 대장간 배경 이미지 |
 | `Assets/Effects` | 단조·연마 적중 이펙트 프리팹과 텍스처 |
-| `Assets/Sprites` | 흰색 도형 스프라이트와 이 프로젝트용으로 만든 이미지: 미니게임(`Minigame/`), 모루·불꽃, 스킵 장비 소품(자동 가열·서리 수조), 장비 아이콘 변형(`ItemIcons/`), UI 스킨(`UI/`) |
+| `Assets/Sprites` | 흰색 도형 스프라이트와 이 프로젝트용으로 만든 이미지: 미니게임(`Minigame/`), 모루·불꽃, 스킵 장비 소품(자동 가열·서리 수조), 장비 아이콘 변형과 광물 일러스트 아이콘(`ItemIcons/`, 광물은 `ItemIcons/Minerals/`), UI 스킨(`UI/`) |
 
 - 폴더 이름 `Fantasy Wooden GUI  Free`에는 "Free" 앞에 공백이 두 칸 있습니다.
 - 이 프로젝트용 이미지의 상당수는 `gpt-image`(ChatGPT 구독)로 생성했습니다.
@@ -214,7 +213,6 @@ Assets/
 ├── Screenshots/   개발 중 캡처 이미지
 ├── Sprites/       도형 스프라이트, 미니게임·소품·UI 스킨 이미지 (Minigame/, ItemIcons/, UI/)
 ├── Fantasy Wooden GUI  Free/
-├── 48 Free Minerals Pixel Art Icons Pack/
 └── Medieval_Weapons/
 ```
 
