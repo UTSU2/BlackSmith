@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: moonstone_dagger
   displayName: "\uC6D4\uAD11 \uB2E8\uAC80"
-  icon: {fileID: 21300000, guid: 2801c607c5d71e64b926a6ec21cb8d6c, type: 3}
+  icon: {fileID: 21300000, guid: dc6b8fd0f90ef0044baeb2117178158a, type: 3}
   description: "\uC6D4\uAD11\uC11D\uC758 \uC740\uC740\uD55C \uBE5B\uC774 \uB3C4\uB294
     \uB2E8\uAC80."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

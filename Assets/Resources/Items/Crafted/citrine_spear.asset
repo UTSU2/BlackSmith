@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: citrine_spear
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: citrine_spear
-  displayName: "\ud669\uc218\uc815 \ucc3d"
-  icon: {fileID: 21300000, guid: 514b1d1dfb7c9a34280ae953cd5a673a, type: 3}
-  description: "\ud669\uc218\uc815(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uD669\uC218\uC815 \uCC3D"
+  icon: {fileID: 21300000, guid: 9def738d1a3dbce4db6a9d3959af0ed5, type: 3}
+  description: "\uD669\uC218\uC815(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 2
   sellPrice: 0
+  fixedSellPrice: 0

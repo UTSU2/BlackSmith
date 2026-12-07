@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: jade_longsword
   displayName: "\uC625 \uC7A5\uAC80"
-  icon: {fileID: 21300000, guid: 2315773cec7aa874a9fb2a4ac4d6f5cb, type: 3}
+  icon: {fileID: 21300000, guid: e4b79afa7ab4bde48b7aea77b9e3b999, type: 3}
   description: "\uC5F0\uB450 \uC625\uC744 \uBCBC\uB824 \uB9CC\uB4E0 \uC7A5\uAC80."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

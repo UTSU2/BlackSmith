@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: green_rain_sabre
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: green_rain_sabre
-  displayName: "\ub179\uc6b0 \uace1\ub3c4"
-  icon: {fileID: 21300000, guid: 2fcc46e57a8589449bdeb63214ffc17c, type: 3}
-  description: "\ub179\uc6b0\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uB179\uC6B0 \uACE1\uB3C4"
+  icon: {fileID: 21300000, guid: c38af888703e3ad4ab583295ef6ccb6b, type: 3}
+  description: "\uB179\uC6B0\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 1
   sellPrice: 0
+  fixedSellPrice: 0

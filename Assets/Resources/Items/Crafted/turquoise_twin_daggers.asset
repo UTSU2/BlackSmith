@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: turquoise_twin_daggers
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: turquoise_twin_daggers
-  displayName: "\ud130\ud0a4\uc11d \uc30d\ub2e8\uac80"
-  icon: {fileID: 21300000, guid: 932803ab959f4bc3ad13c989b16b4ae5, type: 3}
-  description: "\ud130\ud0a4\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uD130\uD0A4\uC11D \uC30D\uB2E8\uAC80"
+  icon: {fileID: 21300000, guid: 02a8f0900f6ec7545b8f388837d69fc7, type: 3}
+  description: "\uD130\uD0A4\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 2
   sellPrice: 0
+  fixedSellPrice: 0

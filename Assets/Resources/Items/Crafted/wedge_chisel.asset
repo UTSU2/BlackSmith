@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: wedge_chisel
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: wedge_chisel
-  displayName: "\uc410\uae30 \ub04c"
-  icon: {fileID: 21300000, guid: 59955fd8b8afbf1428629fd0b819b37a, type: 3}
-  description: "\ud669\uac08 \uc410\uae30\uc11d(\uc73c)\ub85c \ub9cc\ub4e0 \uc7a5\ube44."
+  displayName: "\uC410\uAE30 \uB04C"
+  icon: {fileID: 21300000, guid: 8e094f5a007843e4eb3a23c467def8c9, type: 3}
+  description: "\uD669\uAC08 \uC410\uAE30\uC11D(\uC73C)\uB85C \uB9CC\uB4E0 \uC7A5\uBE44."
   maxStack: 1
   defaultGrade: 0
   sellPrice: 0
+  fixedSellPrice: 0

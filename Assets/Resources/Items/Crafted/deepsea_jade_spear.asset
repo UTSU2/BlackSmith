@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackSmith.Items.CraftedItemData
   id: deepsea_jade_spear
   displayName: "\uC2EC\uD574 \uBE44\uCDE8 \uCC3D"
-  icon: {fileID: 21300000, guid: fc73b1ca352ad9b4bb2eb830eab5ee20, type: 3}
+  icon: {fileID: 21300000, guid: e46b5e578a319644480071edea80f1af, type: 3}
   description: "\uC2EC\uD574 \uBE44\uCDE8\uB97C \uBC15\uC740 \uCC3D."
   maxStack: 1
   defaultGrade: 3
   sellPrice: 0
+  fixedSellPrice: 0
