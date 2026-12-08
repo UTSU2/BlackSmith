@@ -51,6 +51,12 @@ namespace BlackSmith.Crafting
 
         public bool IsCrafting { get; private set; }
 
+        /// <summary>제작 중 일시정지 상태(앱 중단, 뒤로 가기). Time.timeScale은 쓰지 않고 미니게임 진행만 멈춘다.</summary>
+        public bool IsPaused { get; private set; }
+
+        /// <summary>일시정지 상태가 바뀔 때만 호출.</summary>
+        public event Action<bool> PauseChanged;
+
         /// <summary>제작이 시작됐을 때(재료가 소모되고 첫 단계로 들어가기 직전) 호출. BGM 전환용이다.</summary>
         public event Action CraftStarted;
 
@@ -82,7 +88,29 @@ namespace BlackSmith.Crafting
         {
             // Tick 안에서 단계가 끝나 다음 게임으로 바뀔 수 있으므로 지역 변수로 한 번만 부른다.
             ICraftStageGame game = activeGame;
-            if (game != null) game.Tick(Time.deltaTime);
+            if (game != null && !IsPaused) game.Tick(Time.deltaTime);
+        }
+
+        public void Pause()
+        {
+            if (!IsCrafting || IsPaused) return;
+            // 손을 댄 채 끊기면 떼는 이벤트가 오지 않으므로 누름을 여기서 푼다. (반복 효과음도 함께 멈춘다)
+            if (heatView != null) heatView.ReleasePointer();
+            if (polishView != null) polishView.ReleasePointer();
+            SetPaused(true);
+        }
+
+        public void Resume() => SetPaused(false);
+
+        private void SetPaused(bool paused)
+        {
+            if (IsPaused == paused) return;
+            IsPaused = paused;
+            if (heatView != null) heatView.SetPaused(paused);
+            if (forgeView != null) forgeView.SetPaused(paused);
+            if (heatTreatView != null) heatTreatView.SetPaused(paused);
+            if (polishView != null) polishView.SetPaused(paused);
+            PauseChanged?.Invoke(paused);
         }
 
         private void OnAnvilClicked()
@@ -225,6 +253,7 @@ namespace BlackSmith.Crafting
         {
             CraftResult finished = result;
             IsCrafting = false;
+            SetPaused(false);
             stages = null;
             result = null;
 
@@ -298,6 +327,7 @@ namespace BlackSmith.Crafting
             if (sfx != null) sfx.Unbind();
             HideAllViews();
             IsCrafting = false;
+            SetPaused(false);
         }
 
         private void HideActiveView()

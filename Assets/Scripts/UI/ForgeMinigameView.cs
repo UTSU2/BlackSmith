@@ -69,6 +69,7 @@ namespace BlackSmith.UI
 
         private readonly List<CircleView> circleViews = new List<CircleView>();
         private ForgeMinigame game;
+        private bool paused;
 
         // 망치 애니메이션: 시작한 뒤 지난 시간(초). 음수면 쉬는 중.
         private float hammerElapsed = -1f;
@@ -155,9 +156,12 @@ namespace BlackSmith.UI
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
 
+        /// <summary>일시정지 중에는 입력을 받지 않고 망치 연출을 멈춘다. 원은 게임 시간이 멈추면 함께 멈춘다.</summary>
+        public void SetPaused(bool value) => paused = value;
+
         private void Update()
         {
-            AdvanceHammer(Time.deltaTime);
+            if (!paused) AdvanceHammer(Time.deltaTime);
 
             if (game == null || circleTemplate == null) return;
 
@@ -282,6 +286,7 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (paused) return;
             if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
 
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(

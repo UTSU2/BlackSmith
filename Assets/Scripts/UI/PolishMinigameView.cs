@@ -45,6 +45,7 @@ namespace BlackSmith.UI
 
         private readonly List<Image> flawViews = new List<Image>();
         private PolishMinigame game;
+        private bool paused;
         // 먼저 댄 손가락(포인터)만 처리한다. 누르고 있지 않으면 null.
         private int? activePointer;
 
@@ -112,6 +113,17 @@ namespace BlackSmith.UI
             return new Vector2(rect.xMin + gamePosition.x * scale, rect.yMin + gamePosition.y * scale);
         }
 
+        /// <summary>누르고 있던 포인터를 놓은 것으로 처리한다(일시정지).</summary>
+        public void ReleasePointer()
+        {
+            activePointer = null;
+            if (game != null) game.PointerUp();
+            HideWhetstone();
+        }
+
+        /// <summary>일시정지 중에는 입력을 받지 않는다.</summary>
+        public void SetPaused(bool value) => paused = value;
+
         private void Update()
         {
             if (game == null || flawTemplate == null) return;
@@ -159,6 +171,7 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (paused) return;
             if (game == null || eventData.button != PointerEventData.InputButton.Left || activePointer.HasValue) return;
             activePointer = eventData.pointerId;
             if (TryToGamePosition(eventData, out Vector2 position)) game.PointerDown(position);

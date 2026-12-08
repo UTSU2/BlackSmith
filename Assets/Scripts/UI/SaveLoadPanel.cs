@@ -39,6 +39,10 @@ namespace BlackSmith.UI
 
         public Mode CurrentMode => mode;
 
+        public bool IsOpen => gameObject.activeSelf;
+
+        public bool IsConfirmOpen => confirmPopup != null && confirmPopup.activeSelf;
+
         /// <summary>로드에 성공했을 때 호출. GameSession.Current에 이미 반영된 상태다.</summary>
         public event Action<PlayerData> Loaded;
 
