@@ -111,6 +111,8 @@
 
 ### Task 5: 중단 시 일시정지
 
+> 대체됨: [2026-12-08-mobile-pause-back.md](2026-12-08-mobile-pause-back.md)에서 구현했다(2026-12-08).
+
 **Files:** Create `Crafting/CraftPauseController.cs` · Modify `Crafting/CraftingController.cs`, `UI/ForgeMinigameView.cs`, `UI/HeatMinigameView.cs`, `UI/PolishMinigameView.cs`, `Game.unity`
 
 **Interfaces — Produces:**
@@ -147,6 +149,8 @@
 - [ ] **Step 4:** 커밋 `feat : 튜토리얼 팝업 위치를 세로 화면에 맞춤`
 
 ### Task 8: Android 뒤로 가기
+
+> 대체됨: [2026-12-08-mobile-pause-back.md](2026-12-08-mobile-pause-back.md)에서 구현했다(2026-12-08).
 
 **Files:** Create `Assets/Scripts/UI/BackButtonHandler.cs` · Modify 두 씬
 

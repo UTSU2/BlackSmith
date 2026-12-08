@@ -176,6 +176,12 @@ Little Forge core loop: buy minerals → craft (heat → forge → heat-treat �
 - Hit-effect textures: `SoftRing.png` (512 px) keeps alpha exactly 0 inside 0.55 R (the hole equals the judged circle — see Hit effects architecture); `SoftGlow.png` (256 px) is an 8-fold symmetric four-point sparkle tinted gold (forge) / silver (polish).
 - No test assembly: logic changes here were verified with `execute_code` scripts (regression against a re-implemented old algorithm, many seeds, difficulty 1/5/10) and edit-mode renders of the Game canvas camera. Play-mode feel was not covered.
 
+## Pause, quit confirm & back button (mobile)
+
+- `CraftingController.Pause()/Resume()` (`IsPaused`, `PauseChanged`) stop only the minigame `Tick` and the forge hammer; `Time.timeScale` is not used, BGM keeps playing. `Pause()` also releases a held pointer (`ReleasePointer()` on the heat/polish views), and finishing or aborting a craft clears the state.
+- `UI/PausePopup` (Game, canvas order 23) pauses on `OnApplicationPause(true)` / `OnApplicationFocus(false)` and resumes only by its button. `UI/QuitConfirmPopup` (prefab `Assets/Prefabs/UI/QuitConfirmPopup.prefab`, order 24, both scenes) is the only quit path, including Title's quit button; progress warnings are on only in Game (`warnAboutProgress`). Texts are `[임시]` until the user finalizes them.
+- `UI/BackButtonHandler` (one per scene) handles the escape key: closes exactly one thing per press in a fixed order, else shows the quit confirm. **A new panel or popup must be registered there.** Design: `docs/superpowers/specs/2026-12-08-mobile-pause-back-design.md`.
+
 ## Audio & settings architecture
 
 - Clips: `Assets/Audio/Sfx` (9 minigame SFX) and `Assets/Audio/Bgm` (`bgm_default`, `bgm_crafting`), official until replaced. SFX clips are referenced only through the `SfxClips` ScriptableObject (`Assets/Audio/SfxClips.asset`), so files can be swapped without code changes. Plan and decisions: `docs/SoundPlan.md`.
