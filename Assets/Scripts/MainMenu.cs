@@ -12,6 +12,8 @@ namespace BlackSmith
         [SerializeField] private string gameSceneName = "Game";
         [SerializeField] private SaveLoadPanel loadPanel;
         [SerializeField] private SettingsPanel settingsPanel;
+        [Tooltip("종료 확인 창. 비워 두면 바로 종료한다.")]
+        [SerializeField] private QuitConfirmPopup quitPopup;
         [Tooltip("제목 글자. 자체 폰트를 쓰므로 OS 한글 폰트를 덮어쓰지 않는다.")]
         [SerializeField] private Text titleLabel;
 
@@ -56,11 +58,8 @@ namespace BlackSmith
 
         public void OnQuit()
         {
-    #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-    #else
-            Application.Quit();
-    #endif
+            if (quitPopup != null) quitPopup.Show();
+            else QuitConfirmPopup.Quit();
         }
     }
 }

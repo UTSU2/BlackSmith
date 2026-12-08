@@ -16,6 +16,7 @@ namespace BlackSmith.UI
         [SerializeField] private GameObject content;
         [SerializeField] private Button resumeButton;
         [SerializeField] private Button quitButton;
+        [SerializeField] private QuitConfirmPopup quitPopup;
 
         public bool IsOpen => content != null && content.activeSelf;
 
@@ -24,12 +25,14 @@ namespace BlackSmith.UI
             UIFonts.ApplyAll(this);
             if (content != null) content.SetActive(false);
             if (resumeButton != null) resumeButton.onClick.AddListener(OnResume);
+            if (quitButton != null) quitButton.onClick.AddListener(OnQuit);
             if (crafting != null) crafting.PauseChanged += OnPauseChanged;
         }
 
         private void OnDestroy()
         {
             if (resumeButton != null) resumeButton.onClick.RemoveListener(OnResume);
+            if (quitButton != null) quitButton.onClick.RemoveListener(OnQuit);
             if (crafting != null) crafting.PauseChanged -= OnPauseChanged;
         }
 
@@ -46,6 +49,11 @@ namespace BlackSmith.UI
         private void OnResume()
         {
             if (crafting != null) crafting.Resume();
+        }
+
+        private void OnQuit()
+        {
+            if (quitPopup != null) quitPopup.Show();
         }
 
         private void OnPauseChanged(bool paused)
