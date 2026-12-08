@@ -98,10 +98,13 @@ namespace BlackSmith.Crafting
             SfxClips clips = Clips;
             if (clips == null) return;
 
+            // 콤보가 쌓일수록 맞은 소리가 높아진다. (콤보당 +0.04, 최대 1.4)
+            float pitch = forge != null ? Mathf.Min(1.4f, 1f + 0.04f * Mathf.Max(0, forge.Combo - 1)) : 1f;
+
             switch (state)
             {
-                case ForgeMinigame.CircleState.Perfect: player.Play(clips.forgePerfect); break;
-                case ForgeMinigame.CircleState.Good: player.Play(clips.forgeGood); break;
+                case ForgeMinigame.CircleState.Perfect: player.PlayPitched(clips.forgePerfect, pitch); break;
+                case ForgeMinigame.CircleState.Good: player.PlayPitched(clips.forgeGood, pitch); break;
                 case ForgeMinigame.CircleState.Miss: player.Play(clips.forgeMiss); break;
             }
         }
