@@ -47,6 +47,10 @@ namespace BlackSmith.UI
 
         public Mode CurrentMode => mode;
 
+        public bool IsOpen => gameObject.activeSelf;
+
+        public bool IsTransitionPlaying => transition != null && transition.IsPlaying;
+
         private void Awake()
         {
             if (closeButton != null) closeButton.onClick.AddListener(Close);
