@@ -178,8 +178,8 @@ Little Forge core loop: buy minerals → craft (heat → forge → heat-treat �
 
 ## Pause, quit confirm & back button (mobile)
 
-- `CraftingController.Pause()/Resume()` (`IsPaused`, `PauseChanged`) stop only the minigame `Tick` and the forge hammer; `Time.timeScale` is not used, BGM keeps playing. `Pause()` also releases a held pointer (`ReleasePointer()` on the heat/polish views), and finishing or aborting a craft clears the state.
-- `UI/PausePopup` (Game, canvas order 23) pauses on `OnApplicationPause(true)` / `OnApplicationFocus(false)` and resumes only by its button. `UI/QuitConfirmPopup` (prefab `Assets/Prefabs/UI/QuitConfirmPopup.prefab`, order 24, both scenes) is the only quit path, including Title's quit button; progress warnings are on only in Game (`warnAboutProgress`). Texts are `[임시]` until the user finalizes them.
+- `CraftingController.Pause()/Resume()` (`IsPaused`, `PauseChanged`) stop only the minigame `Tick` and the forge hammer; `Time.timeScale` is not used, BGM keeps playing. `Pause()` also releases a held pointer (`ReleasePointer()` on the heat/polish views), all four minigame views ignore pointer-down while paused (`SetPaused`), and finishing or aborting a craft clears the state.
+- `UI/PausePopup` (Game, canvas order 23) pauses on `OnApplicationPause(true)` / `OnApplicationFocus(false)` and resumes only by its button. `UI/QuitConfirmPopup` (prefab `Assets/Prefabs/UI/QuitConfirmPopup.prefab`, order 24, both scenes) is the only quit path, including Title's quit button; progress warnings are on only in Game (`warnAboutProgress`). The popup texts were finalized by the user on 2026-12-08.
 - `UI/BackButtonHandler` (one per scene) handles the escape key: closes exactly one thing per press in a fixed order, else shows the quit confirm. **A new panel or popup must be registered there.** Design: `docs/superpowers/specs/2026-12-08-mobile-pause-back-design.md`.
 
 ## Audio & settings architecture

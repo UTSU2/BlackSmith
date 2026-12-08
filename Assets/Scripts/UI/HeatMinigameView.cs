@@ -32,6 +32,7 @@ namespace BlackSmith.UI
         [SerializeField] private float indicatorThickness = 18f;
 
         private HeatMinigame game;
+        private bool paused;
         private Image indicatorImage;
         // 먼저 댄 손가락(포인터)만 처리한다. 누르고 있지 않으면 null.
         private int? activePointer;
@@ -68,6 +69,9 @@ namespace BlackSmith.UI
             activePointer = null;
             if (game != null) game.SetHolding(false);
         }
+
+        /// <summary>일시정지 중에는 입력을 받지 않는다.</summary>
+        public void SetPaused(bool value) => paused = value;
 
         private void Update()
         {
@@ -112,6 +116,7 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (paused) return;
             if (game == null || eventData.button != PointerEventData.InputButton.Left || activePointer.HasValue) return;
             activePointer = eventData.pointerId;
             game.SetHolding(true);

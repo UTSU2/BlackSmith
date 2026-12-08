@@ -98,10 +98,9 @@ MonoBehaviour:
   warnAboutProgress: 0
   crafting: {fileID: 0}
   tutorial: {fileID: 0}
-  defaultMessage: "[\uC784\uC2DC] \uAC8C\uC784\uC744 \uC885\uB8CC\uD560\uAE4C\uC694?"
-  tutorialMessage: "[\uC784\uC2DC] \uCC98\uC74C\uBD80\uD130 \uB2E4\uC2DC \uC2DC\uC791\uD569\uB2C8\uB2E4"
-  unsavedMessage: "[\uC784\uC2DC] \uC800\uC7A5\uD558\uC9C0 \uC54A\uC740 \uC9C4\uD589\uC740
-    \uC0AC\uB77C\uC9D1\uB2C8\uB2E4"
+  defaultMessage: "\uAC8C\uC784\uC744 \uC885\uB8CC\uD560\uAE4C\uC694?"
+  tutorialMessage: "\uCC98\uC74C\uBD80\uD130 \uB2E4\uC2DC \uC2DC\uC791\uD569\uB2C8\uB2E4"
+  unsavedMessage: "\uC800\uC7A5\uD558\uC9C0 \uC54A\uC740 \uC9C4\uD589\uC740 \uC0AC\uB77C\uC9D1\uB2C8\uB2E4"
 --- !u!1 &1156783526651882202
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,7 +393,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "[\uC784\uC2DC] \uC885\uB8CC"
+  m_Text: "\uC885\uB8CC"
 --- !u!1 &4022572843971078892
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,7 +584,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "[\uC784\uC2DC] \uCDE8\uC18C"
+  m_Text: "\uCDE8\uC18C"
 --- !u!1 &5648189780186638103
 GameObject:
   m_ObjectHideFlags: 0
@@ -664,7 +663,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "[\uC784\uC2DC] \uAC8C\uC784\uC744 \uC885\uB8CC\uD560\uAE4C\uC694?"
+  m_Text: "\uAC8C\uC784\uC744 \uC885\uB8CC\uD560\uAE4C\uC694?"
 --- !u!1 &7736585583269033244
 GameObject:
   m_ObjectHideFlags: 0

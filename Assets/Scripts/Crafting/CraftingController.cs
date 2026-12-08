@@ -106,7 +106,10 @@ namespace BlackSmith.Crafting
         {
             if (IsPaused == paused) return;
             IsPaused = paused;
+            if (heatView != null) heatView.SetPaused(paused);
             if (forgeView != null) forgeView.SetPaused(paused);
+            if (heatTreatView != null) heatTreatView.SetPaused(paused);
+            if (polishView != null) polishView.SetPaused(paused);
             PauseChanged?.Invoke(paused);
         }
 

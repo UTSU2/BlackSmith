@@ -31,6 +31,7 @@ namespace BlackSmith.UI
         [SerializeField] private Color goodResultColor = new Color(0.4f, 1f, 0.4f, 1f);
 
         private HeatTreatMinigame game;
+        private bool paused;
         private Image markerImage;
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
@@ -56,6 +57,9 @@ namespace BlackSmith.UI
             game = null;
             Root.SetActive(false);
         }
+
+        /// <summary>일시정지 중에는 입력을 받지 않는다.</summary>
+        public void SetPaused(bool value) => paused = value;
 
         private void Update()
         {
@@ -112,6 +116,7 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (paused) return;
             if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
             game.HandleClick();
         }

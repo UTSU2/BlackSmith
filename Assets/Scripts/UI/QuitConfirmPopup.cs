@@ -24,9 +24,9 @@ namespace BlackSmith.UI
         [SerializeField] private TutorialController tutorial;
 
         [Header("문구")]
-        [SerializeField] private string defaultMessage = "[임시] 게임을 종료할까요?";
-        [SerializeField] private string tutorialMessage = "[임시] 처음부터 다시 시작합니다";
-        [SerializeField] private string unsavedMessage = "[임시] 저장하지 않은 진행은 사라집니다";
+        [SerializeField] private string defaultMessage = "게임을 종료할까요?";
+        [SerializeField] private string tutorialMessage = "처음부터 다시 시작합니다";
+        [SerializeField] private string unsavedMessage = "저장하지 않은 진행은 사라집니다";
 
         public bool IsOpen => content != null && content.activeSelf;
 

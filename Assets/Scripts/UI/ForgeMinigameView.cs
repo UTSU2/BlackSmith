@@ -156,7 +156,7 @@ namespace BlackSmith.UI
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
 
-        /// <summary>일시정지 중에는 망치 연출을 멈춘다. 원은 게임 시간이 멈추면 함께 멈춘다.</summary>
+        /// <summary>일시정지 중에는 입력을 받지 않고 망치 연출을 멈춘다. 원은 게임 시간이 멈추면 함께 멈춘다.</summary>
         public void SetPaused(bool value) => paused = value;
 
         private void Update()
@@ -286,6 +286,7 @@ namespace BlackSmith.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (paused) return;
             if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
 
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
