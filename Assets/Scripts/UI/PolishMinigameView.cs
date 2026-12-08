@@ -112,6 +112,14 @@ namespace BlackSmith.UI
             return new Vector2(rect.xMin + gamePosition.x * scale, rect.yMin + gamePosition.y * scale);
         }
 
+        /// <summary>누르고 있던 포인터를 놓은 것으로 처리한다(일시정지).</summary>
+        public void ReleasePointer()
+        {
+            activePointer = null;
+            if (game != null) game.PointerUp();
+            HideWhetstone();
+        }
+
         private void Update()
         {
             if (game == null || flawTemplate == null) return;
