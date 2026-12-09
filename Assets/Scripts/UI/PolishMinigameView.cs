@@ -24,6 +24,8 @@ namespace BlackSmith.UI
         [Header("연출 (비워 두면 생략)")]
         [Tooltip("흠집 모양 변형. 흠집 번호 i에 flawSprites[i % 개수]를 쓴다. 비워 두면 flawTemplate의 스프라이트를 그대로 쓴다.")]
         [SerializeField] private Sprite[] flawSprites;
+        [Tooltip("흠집 그림을 판정 지름의 몇 배로 그릴지. 판정 범위는 바뀌지 않는다.")]
+        [SerializeField] private float flawDisplayScale = 1.4f;
         [Tooltip("누르고 있는 동안 포인터를 따라다니는 숫돌. 비활성 상태로 두고, playArea의 자식이며 앵커는 가운데로 한다. 접촉면이 포인터에 오도록 피벗을 아래 중앙에 둔다.")]
         [SerializeField] private RectTransform whetstone;
         [Tooltip("숫돌 그림을 포인터에서 이만큼(px) 옮겨 그린다. 손가락에 가리지 않게 하는 용도이며 판정 위치는 바뀌지 않는다.")]
@@ -142,7 +144,7 @@ namespace BlackSmith.UI
 
             float scale = playArea.rect.width / PolishMinigame.AreaSize.x;
             Rect rect = playArea.rect;
-            float diameter = game.Settings.flawRadius * 2f * scale;
+            float diameter = game.Settings.flawRadius * 2f * scale * flawDisplayScale;
 
             for (int i = 0; i < game.Flaws.Count; i++)
             {
