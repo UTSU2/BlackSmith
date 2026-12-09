@@ -17,3 +17,4 @@ MonoBehaviour:
   condition: 1
   itemId: mineral_0
   popupPosition: 1
+  highlight: 1

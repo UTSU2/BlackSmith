@@ -13,8 +13,10 @@ namespace BlackSmith.Tutorial
         [SerializeField] private TutorialPopup popup;
         [Tooltip("제작 결과 팝업. 닫힐 때 '결과 팝업 닫힘'(CraftResultClosed) 단계를 넘긴다. 비워 두면 그 단계는 제작 완료 직후 바로 넘어간다.")]
         [SerializeField] private CraftResultPopup resultPopup;
-        [Tooltip("튜토리얼 제작 중 왼쪽 상단에 미니게임 조작 안내를 보여 줄 상자. 비워 두면 안내 없음.")]
+        [Tooltip("튜토리얼 제작 중 화면 아래쪽에 미니게임 조작 안내를 보여 줄 판. 비워 두면 안내 없음.")]
         [SerializeField] private MinigameGuidePopup guidePopup;
+        [Tooltip("단계의 강조 대상(상점·모루·도감)에 깜빡이는 테두리를 띄운다. 비워 두면 강조 없음.")]
+        [SerializeField] private TutorialHighlighter highlighter;
 
         private TutorialConfig config;
         private TutorialFlow flow;
@@ -108,6 +110,7 @@ namespace BlackSmith.Tutorial
             if (resultPopup != null) resultPopup.Closed -= OnResultPopupClosed;
             if (popup != null) popup.Confirmed -= OnPopupConfirmed;
             if (guidePopup != null) guidePopup.Hide();
+            if (highlighter != null) highlighter.Hide();
             flow = null;
             player = null;
         }
@@ -116,6 +119,7 @@ namespace BlackSmith.Tutorial
         {
             // 마지막 단계 뒤의 StepChanged는 Current가 null이다. 완료는 Finished에서 처리한다.
             if (flow == null || flow.Current == null) return;
+            if (highlighter != null) highlighter.Show(flow.Current.Highlight);
             if (popup != null) popup.Show(flow.Current.Message, flow.Current.Condition == TutorialCondition.Confirm, flow.Current.PopupPosition);
         }
 
@@ -125,6 +129,7 @@ namespace BlackSmith.Tutorial
         {
             completePending = true;
             IsActive = false;
+            if (highlighter != null) highlighter.Hide();
             if (popup != null) popup.Show(config.CompletionMessage, true);
         }
 

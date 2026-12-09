@@ -18,4 +18,5 @@ MonoBehaviour:
     \uBAA8\uB450 \uC18C\uBAA8\uB429\uB2C8\uB2E4."
   condition: 0
   itemId: 
-  popupPosition: 0
+  popupPosition: 1
+  highlight: 3

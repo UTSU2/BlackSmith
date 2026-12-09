@@ -17,3 +17,4 @@ MonoBehaviour:
   condition: 4
   itemId: iron_sword
   popupPosition: 1
+  highlight: 1
