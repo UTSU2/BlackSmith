@@ -20775,7 +20775,7 @@ MonoBehaviour:
   polishSettings:
     flawCount: 3
     flawRadius: 0.9
-    sandPerUnit: 0.5
+    sandPerUnit: 0.4
     timeLimit: 5
     margin: 2
     spawnArea:
@@ -61060,6 +61060,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 605d417afcc39494c9343d017188284b, type: 3}
   - {fileID: 21300000, guid: 01e5ec0af58841644bbbb7ca847a0342, type: 3}
   - {fileID: 21300000, guid: f28fb2b4661cb9246b12983ff82c675c, type: 3}
+  flawDisplayScale: 1.4
   whetstone: {fileID: 896233360}
   whetstoneOffset: {x: 0, y: 90}
   flawColor: {r: 0.85, g: 0.85, b: 0.9, a: 1}
