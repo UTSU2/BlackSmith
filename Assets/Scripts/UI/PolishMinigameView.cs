@@ -31,6 +31,14 @@ namespace BlackSmith.UI
         [Tooltip("숫돌 그림을 포인터에서 이만큼(px) 옮겨 그린다. 손가락에 가리지 않게 하는 용도이며 판정 위치는 바뀌지 않는다.")]
         [SerializeField] private Vector2 whetstoneOffset;
 
+        [Header("흠집 강조 원 (스프라이트를 비워 두면 생략)")]
+        [Tooltip("남은 흠집마다 두르는 원. 원의 반지름이 판정 범위가 되도록, 그림 한 변 = 판정 지름 x 1.4로 만든다.")]
+        [SerializeField] private Sprite highlightSprite;
+        [Tooltip("커졌다 작아지는 한 번의 시간(초).")]
+        [Min(0.1f)] [SerializeField] private float highlightPeriod = 0.9f;
+        [Tooltip("문지르는 중인 흠집의 원 진하기. 이때는 깜빡이지 않는다.")]
+        [Range(0f, 1f)] [SerializeField] private float activeHighlightAlpha = 0.3f;
+
         [Header("색")]
         [SerializeField] private Color flawColor = new Color(0.55f, 0.25f, 0.1f, 1f);
         [Tooltip("지금 문지르고 있는 흠집 색.")]
@@ -45,7 +53,11 @@ namespace BlackSmith.UI
         [Tooltip("이펙트 프리팹이 맞춰 만든 흠집 지름(px). 실제 흠집 지름 ÷ 이 값으로 키우거나 줄인다.")]
         [SerializeField] private float effectReferenceDiameter = 180f;
 
+        // 강조 원 그림의 한 변 ÷ 판정 지름.
+        private const float HighlightPadding = 1.4f;
+
         private readonly List<Image> flawViews = new List<Image>();
+        private readonly List<Image> highlightViews = new List<Image>();
         private PolishMinigame game;
         private bool paused;
         // 먼저 댄 손가락(포인터)만 처리한다. 누르고 있지 않으면 null.
@@ -137,6 +149,7 @@ namespace BlackSmith.UI
                 // 흠집 번호로 모양을 고른다. (로직·난수와 무관하게 같은 번호는 늘 같은 모양)
                 if (flawSprites != null && flawSprites.Length > 0) created.sprite = flawSprites[flawViews.Count % flawSprites.Length];
                 flawViews.Add(created);
+                if (highlightSprite != null) highlightViews.Add(CreateHighlightView());
             }
 
             // 끝난 뒤(전부 지웠거나 시간 초과)에는 숫돌을 치운다.
@@ -161,6 +174,8 @@ namespace BlackSmith.UI
                 view.color = color;
             }
 
+            UpdateHighlights(game.Settings.flawRadius * 2f * scale);
+
             if (timeFill != null)
             {
                 float remaining = game.IsFinished ? 0f : Mathf.Clamp01(1f - game.Time / game.Settings.timeLimit);
@@ -168,6 +183,28 @@ namespace BlackSmith.UI
                 timeFill.anchorMax = new Vector2(remaining, 1f);
                 timeFill.offsetMin = Vector2.zero;
                 timeFill.offsetMax = Vector2.zero;
+            }
+        }
+
+        /// <summary>남은 흠집의 원을 깜빡인다. 게임 시간을 쓰므로 일시정지 중에는 멈춘다.</summary>
+        private void UpdateHighlights(float hitDiameter)
+        {
+            float pulse = 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * game.Time / highlightPeriod);
+
+            for (int i = 0; i < highlightViews.Count && i < game.Flaws.Count; i++)
+            {
+                PolishMinigame.Flaw flaw = game.Flaws[i];
+                Image view = highlightViews[i];
+                bool visible = !flaw.IsCleared && !game.IsFinished;
+                view.gameObject.SetActive(visible);
+                if (!visible) continue;
+
+                bool active = flaw == game.ActiveFlaw;
+                RectTransform rectTransform = view.rectTransform;
+                rectTransform.anchoredPosition = ToPlayAreaPoint(flaw.Position) - playArea.rect.center;
+                rectTransform.sizeDelta = Vector2.one * (hitDiameter * HighlightPadding);
+                rectTransform.localScale = Vector3.one * (active ? 1f : Mathf.Lerp(0.96f, 1.06f, pulse));
+                view.color = new Color(1f, 1f, 1f, active ? activeHighlightAlpha : Mathf.Lerp(0.75f, 1f, pulse));
             }
         }
 
@@ -244,6 +281,18 @@ namespace BlackSmith.UI
             return image;
         }
 
+        private Image CreateHighlightView()
+        {
+            GameObject created = new GameObject("FlawHighlight", typeof(RectTransform), typeof(Image));
+            created.layer = playArea.gameObject.layer;
+            created.transform.SetParent(playArea, false);
+            created.SetActive(false);
+            Image image = created.GetComponent<Image>();
+            image.sprite = highlightSprite;
+            image.raycastTarget = false;
+            return image;
+        }
+
         private void ClearFlaws()
         {
             foreach (Image view in flawViews)
@@ -255,6 +304,16 @@ namespace BlackSmith.UI
                 }
             }
             flawViews.Clear();
+
+            foreach (Image view in highlightViews)
+            {
+                if (view != null)
+                {
+                    view.gameObject.SetActive(false);
+                    Destroy(view.gameObject);
+                }
+            }
+            highlightViews.Clear();
         }
     }
 }
