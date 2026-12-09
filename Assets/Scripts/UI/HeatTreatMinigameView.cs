@@ -39,6 +39,12 @@ namespace BlackSmith.UI
         [SerializeField] private float puffRise = 420f;
         [SerializeField] private float puffSpread = 260f;
 
+        [Header("정답 번쩍")]
+        [Tooltip("담그기·꺼내기의 정답 순간(진행도 1)에 한 번 번쩍이는 빛의 크기.")]
+        [SerializeField] private float flashSize = 520f;
+        [Min(0.05f)] [SerializeField] private float flashDuration = 0.3f;
+        [SerializeField] private Color flashColor = new Color(1f, 0.92f, 0.55f, 1f);
+
         [Header("입력")]
         [Tooltip("스와이프로 인정하는 세로 거리(화면 높이 대비).")]
         [SerializeField, Range(0.01f, 0.5f)] private float swipeThreshold = 0.05f;
@@ -46,6 +52,10 @@ namespace BlackSmith.UI
         private readonly Image[] puffs = new Image[PuffCount];
         private readonly float[] puffAge = new float[PuffCount];
         private readonly float[] puffStrength = new float[PuffCount];
+        private Image flash;
+        private float flashAge;
+        // 정답 순간에 이미 번쩍인 단계. 한 단계에 한 번만 번쩍인다.
+        private QuenchPhase? flashedPhase;
         private HeatTreatMinigame game;
         private Texture2D puffTexture;
         private Sprite puffSprite;
@@ -79,6 +89,8 @@ namespace BlackSmith.UI
             results = "";
             spawnTimer = 0f;
             activePointer = null;
+            flashedPhase = null;
+            flashAge = flashDuration;
             Root.SetActive(true);
             CreatePuffs();
             ClearPuffs();
@@ -130,12 +142,38 @@ namespace BlackSmith.UI
             }
 
             DrawSteam(deltaTime);
+            DrawFlash(deltaTime);
 
             if (progressLabel != null)
             {
                 string arrow = game.Phase == QuenchPhase.Heating ? "↓" : submerged ? "↑" : "";
                 progressLabel.text = (arrow + results).Trim();
             }
+        }
+
+        // 알맞은 순간(진행도 1)이 되면 담그기는 칼날 위에, 꺼내기는 수면 위에 빛이 한 번 번쩍인다.
+        private void DrawFlash(float deltaTime)
+        {
+            if (flash == null) return;
+
+            QuenchPhase phase = game.Phase;
+            if ((phase == QuenchPhase.Heating || phase == QuenchPhase.Cooling) && flashedPhase != phase && game.Progress >= 1f)
+            {
+                flashedPhase = phase;
+                flashAge = 0f;
+                RectTransform source = phase == QuenchPhase.Heating && blade != null ? blade.rectTransform : steamOrigin;
+                flash.rectTransform.anchoredPosition = source.anchoredPosition;
+            }
+
+            flashAge += deltaTime;
+            float t = flashAge / flashDuration;
+            flash.enabled = t < 1f;
+            if (t >= 1f) return;
+
+            flash.rectTransform.sizeDelta = Vector2.one * flashSize * Mathf.Lerp(0.5f, 1.4f, t);
+            Color color = flashColor;
+            color.a = flashColor.a * (1f - t) * (1f - t);
+            flash.color = color;
         }
 
         private Color HeatColor(float progress)
@@ -211,6 +249,15 @@ namespace BlackSmith.UI
             }
             puffTexture.Apply();
             puffSprite = Sprite.Create(puffTexture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f));
+
+            GameObject flashObject = new GameObject("CorrectFlash", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            flashObject.layer = steamOrigin.gameObject.layer;
+            flashObject.transform.SetParent(steamOrigin.parent, false);
+            flashObject.transform.SetAsLastSibling();
+            flash = flashObject.GetComponent<Image>();
+            flash.sprite = puffSprite;
+            flash.raycastTarget = false;
+            flash.enabled = false;
 
             for (int i = 0; i < PuffCount; i++)
             {
