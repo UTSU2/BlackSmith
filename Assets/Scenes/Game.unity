@@ -61063,6 +61063,9 @@ MonoBehaviour:
   flawDisplayScale: 1.4
   whetstone: {fileID: 896233360}
   whetstoneOffset: {x: 0, y: 90}
+  highlightSprite: {fileID: 21300000, guid: 56e20e1909460b243afcd16ccc1b2463, type: 3}
+  highlightPeriod: 0.9
+  activeHighlightAlpha: 0.3
   flawColor: {r: 0.85, g: 0.85, b: 0.9, a: 1}
   activeFlawColor: {r: 1, g: 0.6, b: 0.35, a: 1}
   minVisibleAlpha: 0.25
