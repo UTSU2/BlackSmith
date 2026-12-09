@@ -6,33 +6,56 @@ using BlackSmith.Crafting;
 namespace BlackSmith.UI
 {
     /// <summary>
-    /// 열처리 미니게임 화면. HeatTreatMinigame의 위치를 읽어 가로 게이지 위의 오브젝트와 목표 위치를 그리고,
-    /// 클릭을 전달한다. 판정은 하지 않는다. 이 오브젝트(PlayArea)가 클릭을 받으므로 Image(raycastTarget)가 있어야 한다.
+    /// 열처리(담금질) 화면. 칼날 색, 물에 담기는 움직임, 김을 그리고 위아래 스와이프를 전달한다. 판정은 하지 않는다.
+    /// 이 오브젝트(PlayArea)가 입력을 받으므로 Image(raycastTarget)가 있어야 한다.
     /// </summary>
-    public class HeatTreatMinigameView : MonoBehaviour, IPointerDownHandler
+    public class HeatTreatMinigameView : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
+        private const int PuffCount = 14;
+        private const float PuffLife = 0.9f;
+
         [Header("구성")]
-        [Tooltip("게이지가 그려지는 가로 영역. 앵커 기준으로 목표 위치와 오브젝트를 배치한다.")]
-        [SerializeField] private RectTransform gaugeArea;
-        [Tooltip("목표 위치(완성도 최대 구간). gaugeArea의 자식이어야 한다.")]
-        [SerializeField] private RectTransform targetZone;
-        [Tooltip("왕복하는 오브젝트. gaugeArea의 자식이어야 한다. 앵커 x를 코드로 움직인다.")]
-        [SerializeField] private RectTransform marker;
-        [Tooltip("남은 시간 표시. 비워 두면 표시하지 않는다.")]
-        [SerializeField] private RectTransform timeFill;
+        [Tooltip("담그는 칼날.")]
+        [SerializeField] private Image blade;
+        [Tooltip("김이 생기는 곳(수면). 물보다 위에 그려지는 자식이어야 한다.")]
+        [SerializeField] private RectTransform steamOrigin;
+        [Tooltip("지금 밀 방향과 판정 결과. 비워 두면 표시하지 않는다.")]
+        [SerializeField] private Text progressLabel;
         [Tooltip("Show/Hide로 켜고 끌 오브젝트(배경 포함 패널). 비워 두면 이 오브젝트를 쓴다.")]
         [SerializeField] private GameObject panelRoot;
 
-        [Header("색")]
-        [SerializeField] private Color zoneColor = new Color(0.3f, 0.9f, 0.4f, 0.4f);
-        [SerializeField] private Color markerColor = new Color(1f, 0.6f, 0.15f, 1f);
-        [Tooltip("판정 뒤 오브젝트 색. 완성도 0일 때(나쁨)와 1일 때(좋음)를 오가며 섞는다.")]
-        [SerializeField] private Color badResultColor = new Color(1f, 0.3f, 0.3f, 1f);
-        [SerializeField] private Color goodResultColor = new Color(0.4f, 1f, 0.4f, 1f);
+        [Header("칼날")]
+        [SerializeField] private float raisedY = 250f;
+        [SerializeField] private float plungedY = -230f;
+        [SerializeField, Min(1f)] private float moveSpeed = 3000f;
+        [Tooltip("달궈지는 색. 왼쪽부터 시작, 가운데가 담그기 알맞은 색, 오른쪽이 과열이다.")]
+        [SerializeField] private Color darkColor = new Color(0.4f, 0.1f, 0.08f, 1f);
+        [SerializeField] private Color idealColor = new Color(1f, 0.48f, 0.05f, 1f);
+        [SerializeField] private Color overColor = new Color(1f, 0.97f, 0.82f, 1f);
+        [SerializeField] private Color cooledColor = new Color(0.75f, 0.8f, 0.86f, 1f);
 
+        [Header("김")]
+        [SerializeField] private float puffSize = 220f;
+        [SerializeField] private float puffRise = 420f;
+        [SerializeField] private float puffSpread = 260f;
+
+        [Header("입력")]
+        [Tooltip("스와이프로 인정하는 세로 거리(화면 높이 대비).")]
+        [SerializeField, Range(0.01f, 0.5f)] private float swipeThreshold = 0.05f;
+
+        private readonly Image[] puffs = new Image[PuffCount];
+        private readonly float[] puffAge = new float[PuffCount];
+        private readonly float[] puffStrength = new float[PuffCount];
         private HeatTreatMinigame game;
+        private Texture2D puffTexture;
+        private Sprite puffSprite;
+        private string results = "";
+        private float spawnTimer;
         private bool paused;
-        private Image markerImage;
+        // 먼저 댄 손가락만 처리하고, 한 번 대서 한 번만 민 것으로 친다.
+        private int? activePointer;
+        private float pressY;
+        private bool swiped;
 
         private GameObject Root => panelRoot != null ? panelRoot : gameObject;
 
@@ -41,84 +64,194 @@ namespace BlackSmith.UI
             UIFonts.ApplyAll(this);
         }
 
+        private void OnDestroy()
+        {
+            if (puffSprite != null) Destroy(puffSprite);
+            if (puffTexture != null) Destroy(puffTexture);
+        }
+
         /// <summary>미니게임을 보여주기 시작한다. 게임 시작(Begin)은 호출한 쪽이 한다.</summary>
         public void Show(HeatTreatMinigame heatTreat)
         {
+            Unsubscribe();
             game = heatTreat;
+            game.Judged += OnJudged;
+            results = "";
+            spawnTimer = 0f;
+            activePointer = null;
             Root.SetActive(true);
-            if (marker != null && markerImage == null) markerImage = marker.GetComponent<Image>();
-            ApplyMarkerSize();
-            ApplyZone();
-            Draw();
+            CreatePuffs();
+            ClearPuffs();
+            if (blade != null) SetBladeY(raisedY);
+            Draw(0f);
         }
 
         public void Hide()
         {
+            Unsubscribe();
             game = null;
+            activePointer = null;
             Root.SetActive(false);
         }
 
         /// <summary>일시정지 중에는 입력을 받지 않는다.</summary>
-        public void SetPaused(bool value) => paused = value;
+        public void SetPaused(bool value)
+        {
+            paused = value;
+            if (value) activePointer = null;
+        }
+
+        private void Unsubscribe()
+        {
+            if (game != null) game.Judged -= OnJudged;
+        }
+
+        private void OnJudged(float score)
+        {
+            results += score >= 1f ? " ●" : score > 0f ? " ◐" : " ×";
+        }
 
         private void Update()
         {
             if (game == null) return;
-            Draw();
+            Draw(paused ? 0f : UnityEngine.Time.deltaTime);
         }
 
-        /// <summary>마커 원의 반지름을 게이지 길이 대비 비율로 바꿔 게임에 알린다. 판정(온전히/일부)에 쓰인다.</summary>
-        private void ApplyMarkerSize()
+        private void Draw(float deltaTime)
         {
-            if (marker == null || gaugeArea == null) return;
-            float gaugeWidth = gaugeArea.rect.width;
-            game.MarkerHalfSize = gaugeWidth > 0f ? marker.rect.width * 0.5f / gaugeWidth : 0f;
-        }
-
-        private void ApplyZone()
-        {
-            if (targetZone == null) return;
-            float c = game.TargetPosition;
-            float h = game.PerfectHalfWidth;
-            targetZone.anchorMin = new Vector2(Mathf.Clamp01(c - h), 0f);
-            targetZone.anchorMax = new Vector2(Mathf.Clamp01(c + h), 1f);
-            targetZone.offsetMin = Vector2.zero;
-            targetZone.offsetMax = Vector2.zero;
-            Image zoneImage = targetZone.GetComponent<Image>();
-            if (zoneImage != null) zoneImage.color = zoneColor;
-        }
-
-        private void Draw()
-        {
-            if (marker != null)
+            bool submerged = game.Phase == QuenchPhase.Cooling;
+            if (blade != null)
             {
-                float p = game.Position;
-                marker.anchorMin = new Vector2(p, 0.5f);
-                marker.anchorMax = new Vector2(p, 0.5f);
-                marker.anchoredPosition = Vector2.zero;
-                if (markerImage != null)
+                float targetY = submerged ? plungedY : raisedY;
+                SetBladeY(Mathf.MoveTowards(blade.rectTransform.anchoredPosition.y, targetY, moveSpeed * deltaTime));
+                if (game.Phase == QuenchPhase.Heating) blade.color = HeatColor(game.Progress);
+                else if (submerged) blade.color = Color.Lerp(HeatColor(game.PlungedProgress), cooledColor, game.Progress);
+                else blade.color = cooledColor;
+            }
+
+            DrawSteam(deltaTime);
+
+            if (progressLabel != null)
+            {
+                string arrow = game.Phase == QuenchPhase.Heating ? "↓" : submerged ? "↑" : "";
+                progressLabel.text = (arrow + results).Trim();
+            }
+        }
+
+        private Color HeatColor(float progress)
+        {
+            return progress <= 1f
+                ? Color.Lerp(darkColor, idealColor, progress)
+                : Color.Lerp(idealColor, overColor, progress - 1f);
+        }
+
+        private void SetBladeY(float y)
+        {
+            RectTransform rect = blade.rectTransform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, y);
+        }
+
+        // 담근 직후 가장 짙고, 알맞은 순간(진행도 1)에 거의 사라지며, 그 직후 완전히 없어진다.
+        private float SteamStrength()
+        {
+            if (game.Phase != QuenchPhase.Cooling) return 0f;
+            float p = game.Progress;
+            return p <= 1f ? Mathf.Lerp(1f, 0.12f, p) : Mathf.Lerp(0.12f, 0f, (p - 1f) * 6f);
+        }
+
+        private void DrawSteam(float deltaTime)
+        {
+            if (steamOrigin == null) return;
+
+            float strength = SteamStrength();
+            spawnTimer -= deltaTime;
+            if (strength > 0f && spawnTimer <= 0f)
+            {
+                spawnTimer = PuffLife / PuffCount;
+                for (int i = 0; i < PuffCount; i++)
                 {
-                    markerImage.color = game.IsJudged
-                        ? Color.Lerp(badResultColor, goodResultColor, game.Completeness)
-                        : markerColor;
+                    if (puffAge[i] < PuffLife) continue;
+                    puffAge[i] = 0f;
+                    puffStrength[i] = strength;
+                    puffs[i].rectTransform.anchoredPosition = new Vector2(Random.Range(-puffSpread, puffSpread) * strength, 0f);
+                    break;
                 }
             }
 
-            if (timeFill != null)
+            for (int i = 0; i < PuffCount; i++)
             {
-                float remaining = game.IsJudged ? 0f : Mathf.Clamp01(1f - game.Time / game.Settings.timeLimit);
-                timeFill.anchorMin = new Vector2(0f, 0f);
-                timeFill.anchorMax = new Vector2(remaining, 1f);
-                timeFill.offsetMin = Vector2.zero;
-                timeFill.offsetMax = Vector2.zero;
+                if (puffs[i] == null) continue;
+                puffAge[i] += deltaTime;
+                float t = puffAge[i] / PuffLife;
+                puffs[i].enabled = t < 1f;
+                if (t >= 1f) continue;
+
+                RectTransform rect = puffs[i].rectTransform;
+                rect.anchoredPosition += new Vector2(0f, puffRise * deltaTime);
+                rect.sizeDelta = Vector2.one * puffSize * Mathf.Lerp(0.5f, 1.3f, t) * Mathf.Lerp(0.4f, 1f, puffStrength[i]);
+                // 새 김이 옅어지는 것이 바로 보이도록 남은 김도 지금 세기를 따라간다.
+                float alpha = Mathf.Min(puffStrength[i], strength + 0.1f) * (1f - t);
+                puffs[i].color = new Color(1f, 1f, 1f, alpha);
+            }
+        }
+
+        private void CreatePuffs()
+        {
+            if (steamOrigin == null || puffs[0] != null) return;
+
+            const int size = 64;
+            puffTexture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float distance = new Vector2(x + 0.5f - size * 0.5f, y + 0.5f - size * 0.5f).magnitude / (size * 0.5f);
+                    puffTexture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(1f, 0f, distance)));
+                }
+            }
+            puffTexture.Apply();
+            puffSprite = Sprite.Create(puffTexture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f));
+
+            for (int i = 0; i < PuffCount; i++)
+            {
+                GameObject puff = new GameObject("Steam", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                puff.layer = steamOrigin.gameObject.layer;
+                puff.transform.SetParent(steamOrigin, false);
+                puffs[i] = puff.GetComponent<Image>();
+                puffs[i].sprite = puffSprite;
+                puffs[i].raycastTarget = false;
+            }
+        }
+
+        private void ClearPuffs()
+        {
+            for (int i = 0; i < PuffCount; i++)
+            {
+                puffAge[i] = PuffLife;
+                if (puffs[i] != null) puffs[i].enabled = false;
             }
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (paused) return;
-            if (game == null || eventData.button != PointerEventData.InputButton.Left) return;
-            game.HandleClick();
+            if (paused || game == null || eventData.button != PointerEventData.InputButton.Left || activePointer.HasValue) return;
+            activePointer = eventData.pointerId;
+            pressY = eventData.position.y;
+            swiped = false;
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (paused || game == null || swiped || activePointer != eventData.pointerId) return;
+            float delta = eventData.position.y - pressY;
+            if (Mathf.Abs(delta) < Screen.height * swipeThreshold) return;
+            swiped = true;
+            game.HandleSwipe(delta > 0f ? 1 : -1);
+        }
+
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (activePointer == eventData.pointerId) activePointer = null;
         }
     }
 }
