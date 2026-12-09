@@ -17,3 +17,4 @@ MonoBehaviour:
   condition: 2
   itemId: 
   popupPosition: 2
+  highlight: 2

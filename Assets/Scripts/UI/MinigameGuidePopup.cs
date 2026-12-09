@@ -4,9 +4,9 @@ using UnityEngine.UI;
 namespace BlackSmith.UI
 {
     /// <summary>
-    /// 튜토리얼 제작 중 화면 왼쪽 상단에 미니게임 조작 안내를 보여 주는 반투명 상자. (docs/Tutorial.md)
+    /// 튜토리얼 제작 중 화면 아래쪽에 미니게임 조작 안내를 양피지 판 위 큰 글씨로 보여 준다(모바일은 아래쪽을 터치할 일이 없다). (docs/Tutorial.md)
     /// 미니게임 영역 위에 겹치므로 클릭을 막지 않는다(글자·배경 모두 레이캐스트 대상이 아니다).
-    /// 언제 무엇을 보여 줄지는 TutorialController가 정한다. 배치·디자인은 임시값이다.
+    /// 언제 무엇을 보여 줄지는 TutorialController가 정한다. 
     /// </summary>
     public class MinigameGuidePopup : MonoBehaviour
     {

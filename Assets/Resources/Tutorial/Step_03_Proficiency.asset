@@ -18,3 +18,4 @@ MonoBehaviour:
   condition: 5
   itemId: 
   popupPosition: 0
+  highlight: 0
