@@ -51,7 +51,7 @@ namespace BlackSmith.UI
             activePointer = null;
             Root.SetActive(true);
             if (indicator != null && indicatorImage == null) indicatorImage = indicator.GetComponent<Image>();
-            ApplyZone();
+            ApplyZoneColor();
             Draw();
         }
 
@@ -79,7 +79,15 @@ namespace BlackSmith.UI
             Draw();
         }
 
-        private void ApplyZone()
+        private void ApplyZoneColor()
+        {
+            if (targetZone == null) return;
+            Image zoneImage = targetZone.GetComponent<Image>();
+            if (zoneImage != null) zoneImage.color = zoneColor;
+        }
+
+        /// <summary>목표 구간은 게임 중에 움직이므로 매 프레임 다시 놓는다.</summary>
+        private void DrawZone()
         {
             if (targetZone == null) return;
             float c = game.Center;
@@ -88,12 +96,12 @@ namespace BlackSmith.UI
             targetZone.anchorMax = new Vector2(1f, Mathf.Clamp01(c + h));
             targetZone.offsetMin = Vector2.zero;
             targetZone.offsetMax = Vector2.zero;
-            Image zoneImage = targetZone.GetComponent<Image>();
-            if (zoneImage != null) zoneImage.color = zoneColor;
         }
 
         private void Draw()
         {
+            DrawZone();
+
             if (indicator != null)
             {
                 indicator.anchorMin = new Vector2(0f, game.Value);
