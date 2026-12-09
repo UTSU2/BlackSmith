@@ -41,6 +41,8 @@ namespace BlackSmith.Crafting
         [Min(0f)] public float endDelay = 0.5f;
         [Tooltip("난이도 10에서 원 개수의 배율(난이도 1은 1). 곡선(지수 2)으로 늘어난다.")]
         [Min(1f)] public float countMultiplierAtMax = 3f;
+        [Tooltip("박자 조각을 쓸 때 한 칸의 길이 = 원 간격 × 이 값.")]
+        [Min(0.1f)] public float slotRatio = 2f / 3f;
 
         /// <summary>Good으로 치는 오차의 한계(초). Perfect 폭 + 추가 폭.</summary>
         public float GoodWindow => perfectWindow + goodExtraWindow;
@@ -86,11 +88,14 @@ namespace BlackSmith.Crafting
         private float lastJudgedTime;
         private float shrinkDuration;
         private float spawnInterval;
+        private readonly IReadOnlyList<ForgePatternData> patterns;
 
         public event Action<float> Completed;
 
-        public ForgeMinigame(ForgeSettings settings, int? seed = null)
+        /// <param name="patterns">박자 조각. 비었거나 쓸 것이 없으면 같은 간격·무작위 위치로 만든다.</param>
+        public ForgeMinigame(ForgeSettings settings, int? seed = null, IReadOnlyList<ForgePatternData> patterns = null)
         {
+            this.patterns = patterns;
             this.settings = settings ?? new ForgeSettings();
             random = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
             shrinkDuration = this.settings.shrinkDuration;
@@ -100,7 +105,7 @@ namespace BlackSmith.Crafting
         /// <summary>이번 판 원이 나타나서 안쪽 원과 겹치기까지 걸리는 시간(초). 난이도가 오르면 짧아진다.</summary>
         public float ShrinkDuration => shrinkDuration;
 
-        /// <summary>이번 판 원이 나타나는 간격(초). 난이도가 오르면 짧아진다.</summary>
+        /// <summary>이번 판 원이 나타나는 간격(박자 조각을 쓰면 한 칸의 길이, 초). 난이도가 오르면 짧아진다.</summary>
         public float SpawnInterval => spawnInterval;
 
         /// <summary>
@@ -126,6 +131,9 @@ namespace BlackSmith.Crafting
         public event Action EmptyClicked;
 
         public bool IsRunning { get; private set; }
+
+        /// <summary>연속 Perfect·Good 수. Miss에서 0. 연출용이며 점수와 무관하다.</summary>
+        public int Combo { get; private set; }
         public float Time => time;
         public ForgeSettings Settings => settings;
         public IReadOnlyList<Circle> Circles => circles;
@@ -148,13 +156,17 @@ namespace BlackSmith.Crafting
             circles.Clear();
             time = 0f;
             lastJudgedTime = 0f;
+            Combo = 0;
+
+            List<ForgeBeat> beats = ForgeRhythm.Build(patterns, settings, difficulty, count, random);
+            if (beats != null) spawnInterval = ForgeRhythm.SlotDuration(settings, difficulty);
 
             for (int i = 0; i < count; i++)
             {
-                float spawn = settings.startDelay + i * spawnInterval;
+                float spawn = settings.startDelay + (beats != null ? beats[i].Slot : i) * spawnInterval;
                 circles.Add(new Circle
                 {
-                    Position = PickPosition(i),
+                    Position = beats != null ? beats[i].Position : PickPosition(i),
                     SpawnTime = spawn,
                     HitTime = spawn + shrinkDuration,
                     State = CircleState.Pending,
@@ -181,6 +193,7 @@ namespace BlackSmith.Crafting
                     circle.TimingError = 0f;
                     circle.Clicked = false;
                     lastJudgedTime = time;
+                    Combo = 0;
                     Judged?.Invoke(circle.State);
                     CircleJudged?.Invoke(circle);
                 }
@@ -218,6 +231,7 @@ namespace BlackSmith.Crafting
                 circle.Clicked = true;
                 circle.JudgedTime = time;
                 lastJudgedTime = time;
+                Combo = circle.State == CircleState.Miss ? 0 : Combo + 1;
                 Judged?.Invoke(circle.State);
                 CircleJudged?.Invoke(circle);
                 return;

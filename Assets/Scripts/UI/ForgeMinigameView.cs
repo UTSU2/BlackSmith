@@ -60,6 +60,9 @@ namespace BlackSmith.UI
         [Tooltip("주괴가 눌렸다 돌아오는 시간(초).")]
         [SerializeField] private float ingotPressTime = 0.08f;
 
+        [Header("콤보·판정 글자·흔들림 (비워 두면 생략)")]
+        [SerializeField] private ForgeFeedbackView feedback;
+
         private class CircleView
         {
             public RectTransform Root;
@@ -103,6 +106,7 @@ namespace BlackSmith.UI
             ClearCircles();
             ResetHammer();
             if (hitEffects != null) hitEffects.Clear();
+            if (feedback != null) feedback.Clear();
             game = forge;
             if (game != null) game.CircleJudged += OnCircleJudged;
             Root.SetActive(true);
@@ -117,6 +121,7 @@ namespace BlackSmith.UI
             ClearCircles();
             ResetHammer();
             if (hitEffects != null) hitEffects.Clear();
+            if (feedback != null) feedback.Clear();
             Root.SetActive(false);
         }
 
@@ -128,7 +133,9 @@ namespace BlackSmith.UI
         // 눌러서 판정된 원 자리를 망치가 내리치고 빛이 터진다. 놓친 Miss(누르지 않음)는 아무것도 하지 않는다.
         private void OnCircleJudged(ForgeMinigame.Circle circle)
         {
-            if (game == null || !circle.Clicked) return;
+            if (game == null) return;
+            if (feedback != null) feedback.Report(circle, game.Combo, ToPlayAreaPoint(circle.Position) - playArea.rect.center);
+            if (!circle.Clicked) return;
 
             StartHammer(circle.Position);
             PlayHitEffect(circle);
@@ -161,7 +168,11 @@ namespace BlackSmith.UI
 
         private void Update()
         {
-            if (!paused) AdvanceHammer(Time.deltaTime);
+            if (!paused)
+            {
+                AdvanceHammer(Time.deltaTime);
+                if (feedback != null) feedback.Tick(Time.deltaTime);
+            }
 
             if (game == null || circleTemplate == null) return;
 

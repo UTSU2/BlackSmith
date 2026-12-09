@@ -66,6 +66,14 @@ namespace BlackSmith.Crafting
         /// <summary>단계의 미니게임이 시작될 때마다 호출(건너뛴 단계는 제외). 앞 단계가 끝나면 같은 프레임에 다음 단계가 시작된다. 튜토리얼 조작 안내용이다.</summary>
         public event Action<CraftStage> StageStarted;
 
+        // 폴더에 조각 에셋을 넣기만 하면 나오도록 시작할 때마다 읽는다. 순서는 이름순으로 고정한다.
+        private static ForgePatternData[] LoadForgePatterns()
+        {
+            ForgePatternData[] patterns = Resources.LoadAll<ForgePatternData>("Forge/Patterns");
+            System.Array.Sort(patterns, (a, b) => string.CompareOrdinal(a.name, b.name));
+            return patterns;
+        }
+
         private void Awake()
         {
             HideAllViews();
@@ -192,7 +200,7 @@ namespace BlackSmith.Crafting
 
                 case CraftStage.Forge:
                     if (HasNoView(forgeView, "forgeView")) return false;
-                    ForgeMinigame forge = new ForgeMinigame(forgeSettings);
+                    ForgeMinigame forge = new ForgeMinigame(forgeSettings, null, LoadForgePatterns());
                     hideActiveView = forgeView.Hide;
                     Run(forge);
                     if (sfx != null) sfx.Bind(forge);

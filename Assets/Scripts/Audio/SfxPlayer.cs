@@ -12,6 +12,9 @@ namespace BlackSmith.Audio
         [SerializeField] private SfxClips clips;
 
         private AudioSource oneShotSource;
+        // 음높이를 바꿔도 이미 울리는 소리에 영향이 없도록 따로 둔 소스들을 돌려 쓴다.
+        private readonly AudioSource[] pitchedSources = new AudioSource[3];
+        private int nextPitched;
         private readonly Dictionary<AudioClip, AudioSource> loopSources = new Dictionary<AudioClip, AudioSource>();
 
         public SfxClips Clips => clips;
@@ -19,6 +22,7 @@ namespace BlackSmith.Audio
         private void Awake()
         {
             oneShotSource = CreateSource(false);
+            for (int i = 0; i < pitchedSources.Length; i++) pitchedSources[i] = CreateSource(false);
         }
 
         private void OnEnable()
@@ -37,6 +41,16 @@ namespace BlackSmith.Audio
         {
             if (clip == null || oneShotSource == null) return;
             oneShotSource.PlayOneShot(clip, SoundSettings.SfxVolume);
+        }
+
+        /// <summary>음높이를 바꿔 한 번 재생한다.</summary>
+        public void PlayPitched(AudioClip clip, float pitch)
+        {
+            AudioSource source = pitchedSources[nextPitched];
+            if (clip == null || source == null) return;
+            nextPitched = (nextPitched + 1) % pitchedSources.Length;
+            source.pitch = pitch;
+            source.PlayOneShot(clip, SoundSettings.SfxVolume);
         }
 
         /// <summary>루프를 시작한다. 이미 재생 중이면 그대로 둔다.</summary>
