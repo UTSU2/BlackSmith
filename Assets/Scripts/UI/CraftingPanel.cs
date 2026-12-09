@@ -26,6 +26,8 @@ namespace BlackSmith.UI
         [SerializeField] private Button startButton;
         [SerializeField] private Button clearButton;
         [SerializeField] private Button closeButton;
+        [Tooltip("패널을 열고 닫는 연출. 비워 두면 바로 켜고 끈다.")]
+        [SerializeField] private SaveLoadPanelTransition transition;
 
         private readonly List<CraftingIngredientView> views = new List<CraftingIngredientView>();
         private CraftingSession session;
@@ -55,19 +57,35 @@ namespace BlackSmith.UI
 
         public void Open()
         {
+            if (transition != null && transition.IsPlaying) return;
+
             DetachSession();
             session = new CraftingSession(GameSession.Current, GetUnknownCraft());
             session.Changed += OnSessionChanged;
 
-            gameObject.SetActive(true);
+            // 목록을 채우기 전에 패널이 먼저 활성화되어 있어야 한다. (transition.Show도 즉시 활성화함)
+            if (transition != null) transition.Show();
+            else gameObject.SetActive(true);
             BuildList();
             RefreshState();
         }
 
         public void Close()
         {
+            // 내려오는 중에는 닫지 않는다. 세션만 끊기고 패널이 남는 것을 막는다.
+            if (transition != null && transition.IsPlaying) return;
+
             DetachSession();
-            gameObject.SetActive(false);
+            if (transition != null) transition.Hide();
+            else gameObject.SetActive(false);
+        }
+
+        // 제작을 시작할 때는 미니게임을 가리지 않도록 연출 없이 닫는다.
+        private void CloseImmediately()
+        {
+            DetachSession();
+            if (transition != null) transition.HideImmediately();
+            else gameObject.SetActive(false);
         }
 
         // 설정 에셋은 처음 열 때 한 번 불러온다. 없으면 레시피와 일치하는 조합만 제작할 수 있다.
@@ -146,7 +164,7 @@ namespace BlackSmith.UI
             if (session == null || !session.CanStart) return;
             if (!session.TryStart(out CraftRequest request)) return;
 
-            Close();
+            CloseImmediately();
             StartRequested?.Invoke(request);
         }
 

@@ -15,5 +15,8 @@ namespace BlackSmith.UI
         public abstract void Show(Action onDone = null);
 
         public abstract void Hide(Action onDone = null);
+
+        /// <summary>연출 없이 바로 숨긴다. 연출 중이면 중단한다.</summary>
+        public abstract void HideImmediately();
     }
 }

@@ -75,6 +75,23 @@ namespace BlackSmith.UI
             running = StartCoroutine(Play(false, onDone));
         }
 
+        public override void HideImmediately()
+        {
+            if (running != null) StopCoroutine(running);
+            running = null;
+            isShown = false;
+            if (panel == null) return;
+
+            for (int i = 0; i < menuButtons.Length; i++)
+            {
+                if (menuButtons[i] != null) menuButtons[i].anchoredPosition = menuHomePositions[i];
+            }
+            if (title != null) title.anchoredPosition = titleHomePosition;
+            panel.anchoredPosition = panelShownPosition;
+            panel.gameObject.SetActive(false);
+            if (panelGroup != null) panelGroup.blocksRaycasts = true;
+        }
+
         private IEnumerator Play(bool show, Action onDone)
         {
             // 패널이 화면 위로 완전히 벗어나는 거리. 화면 전체 크기의 패널은 패널 높이와 같고,
