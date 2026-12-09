@@ -20722,13 +20722,13 @@ MonoBehaviour:
   sfx: {fileID: 2021471423}
   heatSettings:
     duration: 5
-    startValue: 0.2
+    startValue: 0.5
     riseSpeed: 0.6
     fallSpeed: 0.5
     targetCenter: 0.6
     targetHalfWidth: 0.1
     requiredRatioAtMin: 0.4
-    requiredRatioAtMax: 0.8
+    requiredRatioAtMax: 0.6
     halfWidthScaleByDifficulty:
     - 1
     - 0.95
@@ -20742,6 +20742,13 @@ MonoBehaviour:
     - 0.5
     speedMultiplierAtMax: 2
     randomizeTarget: 1
+    pauseAtMin: 1.8
+    pauseAtMax: 1
+    pauseJitter: 0.3
+    moveSpeedAtMin: 0.4
+    moveSpeedAtMax: 0.9
+    jumpDistanceMin: 0.2
+    jumpDistanceMax: 0.4
   forgeSettings:
     circleCount: 6
     startDelay: 0.5
