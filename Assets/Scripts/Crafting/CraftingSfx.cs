@@ -116,13 +116,13 @@ namespace BlackSmith.Crafting
             if (clips != null) player.Play(clips.forgeMiss);
         }
 
-        private void OnHeatTreatJudged(float completeness)
+        private void OnHeatTreatJudged(float score)
         {
             SfxClips clips = Clips;
             if (clips == null) return;
 
-            if (completeness >= 1f) player.Play(clips.quenchFull);
-            else if (completeness > 0f) player.Play(clips.quenchHalf);
+            if (score >= 1f) player.Play(clips.quenchFull);
+            else if (score > 0f) player.Play(clips.quenchHalf);
             else player.Play(clips.quenchFail);
         }
 
