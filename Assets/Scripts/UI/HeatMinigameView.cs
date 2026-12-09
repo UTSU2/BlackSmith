@@ -23,6 +23,9 @@ namespace BlackSmith.UI
         [Tooltip("Show/Hide로 켜고 끌 오브젝트(배경 포함 패널). 비워 두면 이 오브젝트를 쓴다.")]
         [SerializeField] private GameObject panelRoot;
 
+        [Tooltip("바 위치에 따라 변하는 불길. 비워 두면 표시하지 않는다.")]
+        [SerializeField] private HeatFireEffect fire;
+
         [Header("색")]
         [SerializeField] private Color zoneColor = new Color(0.3f, 0.9f, 0.4f, 0.35f);
         [SerializeField] private Color indicatorInZoneColor = new Color(0.4f, 1f, 0.4f, 1f);
@@ -101,6 +104,7 @@ namespace BlackSmith.UI
         private void Draw()
         {
             DrawZone();
+            if (fire != null) fire.SetHeat(game.Value, game.Center, game.HalfWidth);
 
             if (indicator != null)
             {
